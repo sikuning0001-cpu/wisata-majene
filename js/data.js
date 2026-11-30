@@ -124,12 +124,42 @@ const TEMPAT_WISATA = [
 ];
 
 const KULINER_KHAS = [
-  { nama: "Ikan Terbang", ket: "Ikan khas perairan Mandar, biasa dibakar atau diasap." },
-  { nama: "Jepa", ket: "Makanan tradisional dari singkong dan kelapa, pengganti nasi orang Mandar." },
-  { nama: "Bau Piapi", ket: "Ikan dimasak dengan bumbu kuning dan kelapa." },
-  { nama: "Kue Paso", ket: "Kue tradisional Mandar yang dibungkus daun." },
-  { nama: "Roti Pawa", ket: "Roti kukus yang lembut dengan isian manis." },
-  { nama: "Pupu", ket: "Kue tradisional khas Sulawesi Barat berbahan ikan." },
+  {
+    nama: "Ikan Terbang",
+    ket: "Ikan khas perairan Mandar, biasa dibakar atau diasap.",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Fried_flying_fish.jpg/960px-Fried_flying_fish.jpg",
+    kredit: "Foto ilustrasi: ikan terbang goreng. Josh Berglund, CC BY 2.0",
+  },
+  {
+    nama: "Jepa",
+    ket: "Makanan tradisional dari singkong dan kelapa, pengganti nasi orang Mandar.",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Jepa_Saluan.jpg/960px-Jepa_Saluan.jpg",
+    kredit: "Foto ilustrasi: jepa khas suku Saluan dari sagu. Si Gam, CC BY-SA 4.0",
+  },
+  {
+    nama: "Bau Piapi",
+    ket: "Ikan dimasak dengan bumbu kuning dan kelapa.",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Ikan_Kuah_Kuning-1.jpg/960px-Ikan_Kuah_Kuning-1.jpg",
+    kredit: "Foto ilustrasi: ikan berkuah kuning. Oceanmuse, CC BY 4.0",
+  },
+  {
+    nama: "Kue Paso",
+    ket: "Kue tradisional Mandar yang dibungkus daun.",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Kue_lupis.jpg/960px-Kue_lupis.jpg",
+    kredit: "Foto ilustrasi: kue berbungkus daun pisang. Adhmi, CC BY-SA 4.0",
+  },
+  {
+    nama: "Roti Pawa",
+    ket: "Roti kukus yang lembut dengan isian manis.",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Roti_kukus.jpg/960px-Roti_kukus.jpg",
+    kredit: "Foto ilustrasi: roti kukus. Astari28, CC BY 4.0",
+  },
+  {
+    nama: "Pupu",
+    ket: "Kue tradisional khas Sulawesi Barat berbahan ikan.",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Squid_and_fish_caught_by_local_fisherman.jpg/960px-Squid_and_fish_caught_by_local_fisherman.jpg",
+    kredit: "Foto: ikan segar nelayan di pasar Tinambung, Pamboang, Majene. Firmansyah Syamsuddin, CC BY-SA 4.0",
+  },
 ];
 
 // Tempat yang tampil di slider beranda (harus punya foto asli)

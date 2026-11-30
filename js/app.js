@@ -249,10 +249,11 @@ function renderKuliner() {
     ? daftar.map((k) => {
         const done = state.kulinerDicoba.includes(k.nama);
         return `<li><button class="k-card ${done ? "done" : ""}" data-kuliner="${escapeHTML(k.nama)}" aria-pressed="${done}">
-          <span class="k-top" aria-hidden="true"><span>${escapeHTML(k.nama.charAt(0))}</span></span>
+          <span class="k-top"><span aria-hidden="true">${escapeHTML(k.nama.charAt(0))}</span>${k.foto ? `<img class="k-foto" src="${escapeHTML(k.foto)}" alt="Foto ${escapeHTML(k.nama)}" width="960" height="720" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
           <span class="k-body">
             <strong>${escapeHTML(k.nama)}</strong>
             <span class="ket">${escapeHTML(k.ket)}</span>
+            ${k.kredit ? `<span class="k-kredit">${escapeHTML(k.kredit)}</span>` : ""}
             <span class="k-status"><i>${done ? "✓" : ""}</i>${done ? "Sudah dicoba" : "Tandai sudah dicoba"}</span>
           </span>
         </button></li>`;
