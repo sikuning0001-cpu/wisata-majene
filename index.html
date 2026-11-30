@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wisata Majene — Jelajahi Pesisir Mandar</title>
+  <meta name="description" content="Panduan interaktif tempat wisata di Kabupaten Majene, Sulawesi Barat.">
+  <meta name="theme-color" content="#020b22">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 4L20 30L6 30Z%27 fill=%27%23b3263a%27/%3E%3Cpath d=%27M21 9L21 30L32 30Z%27 fill=%27%23d9a441%27/%3E%3Cpath d=%27M4 32H36L32 37H8Z%27 fill=%27%23020b22%27/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dato_Beach%2C_Majene.JPG/1280px-Dato_Beach%2C_Majene.JPG" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#jelajah">Lewati ke daftar wisata</a>
+
+  <!-- ============ NAVBAR (transparan di atas foto, putih saat digulir) ============ -->
+  <header class="nav di-atas" id="nav">
+    <div class="nav-inner">
+      <a href="#beranda" class="brand" aria-label="Wisata Majene, ke beranda">Wisata Majene</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+        <span class="sr">Buka menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav id="navMenu" class="nav-menu">
+        <a href="#jelajah">Destinasi</a>
+        <a href="#cerita">Kenali Majene</a>
+        <a href="#kuliner">Kuliner</a>
+        <a href="#panduan">Panduan Berkunjung</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-plain" id="navSearch" aria-label="Cari tempat wisata">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-plain" id="themeBtn" aria-label="Ganti ke mode gelap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 4 L20 30 L6 30 Z" fill="#b3263a"/><path d="M21 9 L21 30 L32 30 Z" fill="#d9a441"/><path d="M4 32 H36 L32 37 H8 Z" fill="currentColor"/></svg>
+          <span>pesisir<br>mandar</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO: foto penuh + deretan nama destinasi ============ -->
+    <section class="hero" id="beranda" aria-roledescription="carousel" aria-label="Destinasi unggulan Majene">
+      <h1 class="sr">Wisata Majene, Sulawesi Barat</h1>
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-bottom">
+        <div class="ticker">
+          <button class="round" id="slidePrev" aria-label="Destinasi sebelumnya">&#8249;</button>
+          <div class="ticker-body">
+            <div class="ticker-line" aria-hidden="true"><span class="ticker-pointer"></span></div>
+            <div class="ticker-names" id="tickerNames" role="group" aria-label="Pilih destinasi"></div>
+          </div>
+          <button class="round" id="slideNext" aria-label="Destinasi berikutnya">&#8250;</button>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-outline light" id="slideDetail">Selengkapnya <span aria-hidden="true">&rarr;</span></button>
+          <button class="round kecil" id="slidePause" aria-label="Hentikan pergantian foto" aria-pressed="false">
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KUNJUNGI MAJENE (destinasi) ============ -->
+    <section class="section kunjungi" id="jelajah">
+      <div class="wrap">
+        <div class="judul-garis">
+          <p class="kicker">Temukan destinasi dan atraksi terbaik</p>
+          <h2>Kunjungi Majene</h2>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Filter tempat wisata">
+          <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+          <div class="toolbar-row">
+            <div class="search-box">
+              <label for="searchInput" class="sr">Cari nama atau lokasi</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="searchInput" name="cari" type="search" spellcheck="false" placeholder="Cari pantai, makam, kuliner…" autocomplete="off">
+            </div>
+            <div class="toolbar-end">
+              <label class="fav-only"><input type="checkbox" id="favOnly"> Hanya favorit</label>
+              <div class="sort">
+                <label for="sortSelect" class="sr">Urutkan</label>
+                <select id="sortSelect" name="urutan">
+                  <option value="unggulan">Unggulan dulu</option>
+                  <option value="az">Nama A–Z</option>
+                  <option value="rating">Rating tertinggi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="result-info" id="resultInfo" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SPOTLIGHT: Ciri Khas Majene ============ -->
+    <section class="spotlight" id="cerita">
+      <div class="spot-inner">
+        <div class="spot-left">
+          <p class="kicker">Sorotan</p>
+          <h2>Ciri Khas Majene</h2>
+          <p>Kenali keunikan budaya Mandar melalui tradisi bahari, jejak kerajaan, dan kehidupan pesisir yang masih terasa hingga kini.</p>
+          <a class="btn-outline light" href="#jelajah">Temukan Destinasi <span aria-hidden="true">&rarr;</span></a>
+          <div class="spot-progress">
+            <div class="progress-bar" aria-hidden="true"><i id="ceritaBar"></i></div>
+            <div class="spot-nav">
+              <span class="spot-count" id="ceritaCount"></span>
+              <div>
+                <button class="arrow" id="ceritaPrev" aria-label="Cerita sebelumnya">&#8249;</button>
+                <button class="arrow" id="ceritaNext" aria-label="Cerita berikutnya">&#8250;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="spot-track" id="ceritaTrack" tabindex="0" aria-label="Daftar cerita, geser ke samping"></div>
+      </div>
+    </section>
+
+    <!-- ============ KULINER (carousel kartu) ============ -->
+    <section class="section kuliner" id="kuliner">
+      <div class="wrap">
+        <h2 class="judul-serif">Kuliner Khas Mandar</h2>
+        <div class="tabs-row">
+          <div class="tabs" role="group" aria-label="Tampilkan kuliner">
+            <button class="tab" data-tab="semua" aria-pressed="true">Semua kuliner</button>
+            <button class="tab" data-tab="belum" aria-pressed="false">Belum dicoba</button>
+          </div>
+          <div class="carousel-arrows" id="kulinerArrows">
+            <button class="round dark" id="kulinerPrev" aria-label="Geser ke kiri">&#8249;</button>
+            <button class="round dark" id="kulinerNext" aria-label="Geser ke kanan">&#8250;</button>
+          </div>
+        </div>
+        <ul class="kuliner-list" id="kulinerList"></ul>
+        <div class="kuliner-progress" id="kulinerProgress"></div>
+      </div>
+    </section>
+
+    <!-- ============ PANDUAN BERKUNJUNG ============ -->
+    <section class="section panduan" id="panduan">
+      <div class="wrap">
+        <div class="judul-baris">
+          <div>
+            <p class="kicker">Sebelum berangkat</p>
+            <h2 class="judul-serif">Panduan Berkunjung</h2>
+          </div>
+          <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Majene%2C+Sulawesi+Barat" target="_blank" rel="noopener">Lihat Majene di peta <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="fakta-jarak">
+          <div><strong>143 km</strong><span>dari Mamuju, ibu kota Sulawesi Barat</span></div>
+          <div><strong>378 km</strong><span>dari Makassar, Sulawesi Selatan</span></div>
+          <div><strong>Tanpa bandara</strong><span>bandara terdekat di Mamuju dan Makassar</span></div>
+        </div>
+
+        <h3 class="sub-judul">Cara menuju Majene</h3>
+        <div class="rute-tabs" role="tablist" aria-label="Pilih rute perjalanan">
+          <button class="rute-tab" role="tab" id="tabDarat" aria-controls="ruteDarat" aria-selected="true">Jalur darat dari Makassar</button>
+          <button class="rute-tab" role="tab" id="tabUdara" aria-controls="ruteUdara" aria-selected="false" tabindex="-1">Lewat udara via Mamuju</button>
+        </div>
+
+        <div class="rute-panel" id="ruteDarat" role="tabpanel" aria-labelledby="tabDarat">
+          <ol class="rute">
+            <li><strong>Makassar</strong><span>Berangkat dengan bus antarkota, misalnya dari Terminal Daya</span></li>
+            <li><strong>Parepare</strong><span>Sekitar 3–4 jam lewat jalan Trans-Sulawesi</span></li>
+            <li><strong>Polewali Mandar</strong><span>Melewati pesisir Teluk Mandar</span></li>
+            <li><strong>Majene</strong><span>Total sekitar 7,5 jam perjalanan dari Makassar</span></li>
+          </ol>
+          <p class="catatan">Beberapa perusahaan bus melayani rute Makassar–Majene dengan jadwal pagi dan malam. Cek jadwal dan tarif terbaru sebelum berangkat.</p>
+        </div>
+
+        <div class="rute-panel" id="ruteUdara" role="tabpanel" aria-labelledby="tabUdara" hidden>
+          <ol class="rute">
+            <li><strong>Bandara Sultan Hasanuddin, Makassar</strong><span>Penerbangan ke Mamuju umumnya transit di sini</span></li>
+            <li><strong>Bandara Tampa Padang (MJU), Mamuju</strong><span>Sekitar 31 km dari kota Mamuju</span></li>
+            <li><strong>Majene</strong><span>Lanjut jalan darat ke selatan sekitar 3–3,5 jam</span></li>
+          </ol>
+          <p class="catatan">Jadwal penerbangan Makassar–Mamuju bisa berubah. Cek di maskapai atau aplikasi pemesanan tiket.</p>
+        </div>
+
+        <div class="panduan-grid">
+          <article class="info-card">
+            <h3>Waktu terbaik berkunjung</h3>
+            <p>Datanglah pada Agustus untuk menyaksikan <strong>Sandeq Silumba</strong>, lomba perahu layar tradisional terpanjang di Indonesia. Rutenya sejauh 231 km melintasi Polewali Mandar, Majene, dan Mamuju. Tahun 2026 lomba ini digelar 3–9 Agustus dan gratis ditonton.</p>
+            <p>Untuk ke pantai, datang sore hari agar bisa menikmati matahari terbenam di Teluk Mandar.</p>
+          </article>
+          <article class="info-card">
+            <h3>Tips selama di Majene</h3>
+            <ul class="tips">
+              <li>Berpakaian sopan saat berkunjung ke makam dan masjid tua. Jangan menginjak atau mencoret nisan karena situsnya cagar budaya.</li>
+              <li>Bawa air minum dan bekal ke pantai, lalu bawa pulang sampahmu.</li>
+              <li>Cicipi ikan terbang (tuing-tuing), jepa, dan bau piapi di warung lokal.</li>
+              <li>Cek cuaca dan kondisi jalan sebelum berangkat, terutama saat musim hujan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <section class="section kontak" id="kontak">
+      <div class="wrap kontak-inner">
+        <div>
+          <h2 class="judul-serif">Punya Rekomendasi Tempat?</h2>
+          <p class="hint-dark">Kirim usulan tempat wisata Majene yang belum ada di daftar ini.</p>
+        </div>
+        <form id="kontakForm" class="kontak-form" novalidate>
+          <div class="field">
+            <label for="kNama">Nama</label>
+            <input id="kNama" name="nama" type="text" autocomplete="name" required>
+            <span class="err" id="kNamaErr"></span>
+          </div>
+          <div class="field">
+            <label for="kEmail">Email</label>
+            <input id="kEmail" name="email" type="email" autocomplete="email" spellcheck="false" inputmode="email" required>
+            <span class="err" id="kEmailErr"></span>
+          </div>
+          <div class="field full">
+            <label for="kPesan">Usulan tempat dan alasannya</label>
+            <textarea id="kPesan" name="usulan" rows="4" required></textarea>
+            <span class="err" id="kPesanErr"></span>
+          </div>
+          <button class="btn" type="submit">Kirim usulan</button>
+          <p class="form-ok" id="kontakOk" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark big" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 4 L20 30 L6 30 Z" fill="#b3263a"/><path d="M21 9 L21 30 L32 30 Z" fill="#d9a441"/><path d="M4 32 H36 L32 37 H8 Z" fill="currentColor"/></svg>
+          <span>pesisir<br>mandar</span>
+        </span>
+        <p class="footer-name">Wisata Majene</p>
+      </div>
+      <div class="footer-col">
+        <h3>Jelajahi</h3>
+        <a href="#jelajah">Destinasi</a>
+        <a href="#cerita">Kenali Majene</a>
+        <a href="#kuliner">Kuliner Khas</a>
+      </div>
+      <div class="footer-col">
+        <h3>Informasi</h3>
+        <a href="#panduan">Panduan Berkunjung</a>
+        <a href="#kontak">Usulkan Tempat</a>
+        <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Sumber foto: Wikimedia Commons</a>
+      </div>
+      <div class="footer-col">
+        <h3>Tentang Proyek</h3>
+        <p>Project UAS Pemrograman Web</p>
+        <p>Prodi Informatika</p>
+        <p>Universitas Sulawesi Barat</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Wisata Majene. Informasi dihimpun dari berbagai sumber publik; cek kembali kondisi lokasi sebelum berkunjung.</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg>
+  </button>
+
+  <!-- ============ MODAL DETAIL ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" tabindex="-1">
+      <button class="modal-close" data-close aria-label="Tutup detail">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

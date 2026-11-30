@@ -1,0 +1,20 @@
+FOLDER FOTO WISATA MAJENE
+=========================
+
+Taruh foto di folder ini dengan NAMA FILE PERSIS seperti di bawah (huruf kecil, format .jpg).
+Foto otomatis muncul di website. Kalau belum ada, website memakai ilustrasi.
+
+pantai-dato.jpg                  -> Pantai Dato
+pantai-barane.jpg                -> Pantai Barane
+pantai-munu.jpg                  -> Pantai Munu
+makam-hadat-banggae.jpg          -> Kompleks Makam Raja-Raja Hadat Banggae
+makam-syekh-abdul-mannan.jpg     -> Makam Syekh Abdul Mannan Salabose
+kuliner-somba.jpg                -> Pusat Kuliner Somba
+kuliner-tuing-tuing.jpg          -> Wisata Kuliner Tuing-Tuing Sendana
+
+Tips:
+- Ukuran ideal: lebar sekitar 1200 px, orientasi mendatar (landscape).
+- Paling aman pakai foto sendiri. Kalau mengambil dari internet,
+  tulis sumbernya di laporan dan di slide (contoh: "Foto: Indonesia Kaya").
+- Kalau fotonya .png atau .jpeg, ganti namanya jadi .jpg atau ubah field
+  "foto" di js/data.js, misal foto: "img/pantai-dato.png".
