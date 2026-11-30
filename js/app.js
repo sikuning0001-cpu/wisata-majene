@@ -260,6 +260,8 @@ function renderKuliner() {
       }).join("")
     : `<li class="kuliner-kosong">Semua kuliner sudah kamu coba. Mantap!</li>`;
   const n = state.kulinerDicoba.length;
+  $("#nSemua").textContent = KULINER_KHAS.length;
+  $("#nBelum").textContent = KULINER_KHAS.length - n;
   const persen = Math.round((n / KULINER_KHAS.length) * 100);
   requestAnimationFrame(() => {
     const l = $("#kulinerList");
