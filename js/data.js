@@ -123,42 +123,77 @@ const TEMPAT_WISATA = [
   },
 ];
 
+// Kuliner khas Mandar. jenis: "hidangan" (lauk & makanan pokok) atau "kue" (kue & jajanan).
+// Penjelasan dirangkum dari Indonesia.travel, GNFI, Metro TV, Wikipedia bahasa Indonesia,
+// dan repositori penelitian Universitas Sulawesi Barat.
 const KULINER_KHAS = [
   {
     nama: "Ikan Terbang",
-    ket: "Ikan khas perairan Mandar, biasa dibakar atau diasap.",
+    lokal: "tuing-tuing",
+    jenis: "hidangan",
+    ket: "Ikan ini melimpah di perairan Majene, terutama pesisir Pamboang dan Sendana. Nelayan Mandar paling sering mengolahnya menjadi ikan asap yang gurih dan tahan lama.",
+    info: [
+      ["Diolah", "Diasap, dikeringkan, atau digoreng"],
+      ["Disantap", "Sebagai lauk jepa atau nasi"],
+    ],
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Fried_flying_fish.jpg/960px-Fried_flying_fish.jpg",
     kredit: "Foto ilustrasi: ikan terbang goreng. Josh Berglund, CC BY 2.0",
   },
   {
     nama: "Jepa",
-    ket: "Makanan tradisional dari singkong dan kelapa, pengganti nasi orang Mandar.",
+    jenis: "hidangan",
+    ket: "Roti pipih bundar dari singkong parut dan kelapa yang dipanggang di wajan tanah liat. Banyak warga Majene menyantapnya sebagai pengganti nasi. Jepa kini diusulkan ke UNESCO sebagai warisan budaya takbenda.",
+    info: [
+      ["Bahan", "Singkong parut dan kelapa parut"],
+      ["Disantap", "Bersama bau peapi, ikan bakar, dan sambal"],
+    ],
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Jepa_Saluan.jpg/960px-Jepa_Saluan.jpg",
     kredit: "Foto ilustrasi: jepa khas suku Saluan dari sagu. Si Gam, CC BY-SA 4.0",
   },
   {
-    nama: "Bau Piapi",
-    ket: "Ikan dimasak dengan bumbu kuning dan kelapa.",
+    nama: "Bau Peapi",
+    lokal: "bau piapi",
+    jenis: "hidangan",
+    ket: "Dalam bahasa Mandar, bau berarti ikan dan peapi berarti dimasak. Ikan laut segar dimasak dengan bumbu merah, asam mangga kering, dan minyak kelapa Mandar hingga kuahnya asam dan sedikit pedas.",
+    info: [
+      ["Bahan", "Tuna, tongkol, atau cakalang"],
+      ["Disantap", "Paling cocok dengan jepa"],
+    ],
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Ikan_Kuah_Kuning-1.jpg/960px-Ikan_Kuah_Kuning-1.jpg",
     kredit: "Foto ilustrasi: ikan berkuah kuning. Oceanmuse, CC BY 4.0",
   },
   {
+    nama: "Pupu",
+    jenis: "hidangan",
+    ket: "Semacam perkedel ikan. Daging ikan dihaluskan bersama rempah, dibentuk, lalu digoreng sampai kulitnya kecokelatan dan renyah, sementara bagian dalamnya tetap empuk.",
+    info: [
+      ["Bahan", "Ikan cakalang atau ikan terbang"],
+      ["Disantap", "Dengan buras atau ketupat, biasanya di acara pernikahan dan akikah"],
+    ],
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Squid_and_fish_caught_by_local_fisherman.jpg/960px-Squid_and_fish_caught_by_local_fisherman.jpg",
+    kredit: "Foto: ikan segar nelayan di pasar Tinambung, Pamboang, Majene. Firmansyah Syamsuddin, CC BY-SA 4.0",
+  },
+  {
     nama: "Kue Paso",
-    ket: "Kue tradisional Mandar yang dibungkus daun.",
+    jenis: "kue",
+    ket: "Jajanan manis yang mudah dikenali dari bungkus daun pisangnya yang berbentuk kerucut. Teksturnya lembut, dan rasa manisnya datang dari gula aren.",
+    info: [
+      ["Bahan", "Tepung beras, santan, gula aren cair"],
+      ["Rasa", "Manis dari gula aren, gurih dari santan"],
+    ],
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Kue_lupis.jpg/960px-Kue_lupis.jpg",
     kredit: "Foto ilustrasi: kue berbungkus daun pisang. Adhmi, CC BY-SA 4.0",
   },
   {
     nama: "Roti Pawa",
-    ket: "Roti kukus yang lembut dengan isian manis.",
+    jenis: "kue",
+    ket: "Sekilas mirip bakpao karena sama-sama dikukus, tetapi adonannya memakai campuran tepung terigu dan tepung beras. Setiap roti dialasi potongan daun pisang yang mengikuti bentuknya.",
+    info: [
+      ["Bahan", "Tepung terigu dan tepung beras"],
+      ["Isian", "Umumnya kacang hijau manis"],
+    ],
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Roti_kukus.jpg/960px-Roti_kukus.jpg",
     kredit: "Foto ilustrasi: roti kukus. Astari28, CC BY 4.0",
-  },
-  {
-    nama: "Pupu",
-    ket: "Kue tradisional khas Sulawesi Barat berbahan ikan.",
-    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Squid_and_fish_caught_by_local_fisherman.jpg/960px-Squid_and_fish_caught_by_local_fisherman.jpg",
-    kredit: "Foto: ikan segar nelayan di pasar Tinambung, Pamboang, Majene. Firmansyah Syamsuddin, CC BY-SA 4.0",
   },
 ];
 

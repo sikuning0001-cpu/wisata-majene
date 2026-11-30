@@ -2,7 +2,7 @@
 // WISATA MAJENE — app.js
 // Fitur: pencarian, filter kategori, urutkan, favorit,
 // detail (modal), ulasan + rating, panduan rute,
-// checklist kuliner, validasi form,
+// kuliner khas per jenis, validasi form,
 // mode gelap, menu mobile, dan tombol kembali ke atas.
 // Data disimpan di localStorage browser.
 // =========================================================
@@ -34,7 +34,6 @@ const state = {
   hanyaFavorit: false,
   favorit: simpan.ambil("favorit", []),
   ulasan: simpan.ambil("ulasan", {}),
-  kulinerDicoba: simpan.ambil("kuliner", []),
   kulinerTab: "semua",
 };
 
@@ -243,39 +242,32 @@ function toggleFavorit(id) {
 }
 
 // ---------- Kuliner ----------
+const JENIS_KULINER = { semua: () => true, hidangan: (k) => k.jenis === "hidangan", kue: (k) => k.jenis === "kue" };
+
 function renderKuliner() {
-  const daftar = state.kulinerTab === "belum" ? KULINER_KHAS.filter((k) => !state.kulinerDicoba.includes(k.nama)) : KULINER_KHAS;
-  $("#kulinerList").innerHTML = daftar.length
-    ? daftar.map((k) => {
-        const done = state.kulinerDicoba.includes(k.nama);
-        return `<li><button class="k-card ${done ? "done" : ""}" data-kuliner="${escapeHTML(k.nama)}" aria-pressed="${done}">
-          <span class="k-top"><span aria-hidden="true">${escapeHTML(k.nama.charAt(0))}</span>${k.foto ? `<img class="k-foto" src="${escapeHTML(k.foto)}" alt="Foto ${escapeHTML(k.nama)}" width="960" height="720" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
-          <span class="k-body">
-            <strong>${escapeHTML(k.nama)}</strong>
-            <span class="ket">${escapeHTML(k.ket)}</span>
-            ${k.kredit ? `<span class="k-kredit">${escapeHTML(k.kredit)}</span>` : ""}
-            <span class="k-status"><i>${done ? "✓" : ""}</i>${done ? "Sudah dicoba" : "Tandai sudah dicoba"}</span>
-          </span>
-        </button></li>`;
-      }).join("")
-    : `<li class="kuliner-kosong">Semua kuliner sudah kamu coba. Mantap!</li>`;
-  const n = state.kulinerDicoba.length;
-  $("#nSemua").textContent = KULINER_KHAS.length;
-  $("#nBelum").textContent = KULINER_KHAS.length - n;
-  const persen = Math.round((n / KULINER_KHAS.length) * 100);
+  const daftar = KULINER_KHAS.filter(JENIS_KULINER[state.kulinerTab] || JENIS_KULINER.semua);
+  $("#kulinerList").innerHTML = daftar
+    .map(
+      (k) => `<li><article class="k-card">
+        <div class="k-top"><span aria-hidden="true">${escapeHTML(k.nama.charAt(0))}</span>${k.foto ? `<img class="k-foto" src="${escapeHTML(k.foto)}" alt="Foto ${escapeHTML(k.nama)}" width="960" height="720" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+        <div class="k-body">
+          <h3>${escapeHTML(k.nama)}${k.lokal ? ` <span class="k-lokal">(${escapeHTML(k.lokal)})</span>` : ""}</h3>
+          <p class="ket">${escapeHTML(k.ket)}</p>
+          <dl class="k-info">${(k.info || []).map(([label, isi]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(isi)}</dd></div>`).join("")}</dl>
+          ${k.kredit ? `<p class="k-kredit">${escapeHTML(k.kredit)}</p>` : ""}
+        </div>
+      </article></li>`
+    )
+    .join("");
+  $$(".tabs .tab").forEach((t) => {
+    const n = t.querySelector(".n");
+    if (n) n.textContent = KULINER_KHAS.filter(JENIS_KULINER[t.dataset.tab]).length;
+  });
+  $("#kulinerList").scrollLeft = 0;
   requestAnimationFrame(() => {
     const l = $("#kulinerList");
     $("#kulinerArrows").hidden = l.scrollWidth <= l.clientWidth + 2;
   });
-  $("#kulinerProgress").innerHTML = `Sudah dicoba ${n} dari ${KULINER_KHAS.length}${n === KULINER_KHAS.length ? ". Kamu sudah jadi orang Mandar sejati!" : "."}
-    <div class="bar-prog" role="progressbar" aria-valuenow="${persen}" aria-valuemin="0" aria-valuemax="100"><i style="width:${persen}%"></i></div>`;
-}
-
-function toggleKuliner(nama) {
-  if (state.kulinerDicoba.includes(nama)) state.kulinerDicoba = state.kulinerDicoba.filter((x) => x !== nama);
-  else state.kulinerDicoba.push(nama);
-  simpan.taruh("kuliner", state.kulinerDicoba);
-  renderKuliner();
 }
 
 // ---------- Modal detail + ulasan ----------
@@ -464,12 +456,6 @@ function pasangEvent() {
     }
   });
 
-  // Kuliner
-  $("#kulinerList").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-kuliner]");
-    if (b) toggleKuliner(b.dataset.kuliner);
-  });
-
   // Modal
   $("#modal").addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) return tutupModal();
@@ -650,10 +636,10 @@ function pasangEventTambahan() {
   });
 
   // Kuliner: tab dan panah geser
-  $$(".tab").forEach((t) =>
+  $$(".tabs .tab").forEach((t) =>
     t.addEventListener("click", () => {
       state.kulinerTab = t.dataset.tab;
-      $$(".tab").forEach((x) => x.setAttribute("aria-pressed", x === t));
+      $$(".tabs .tab").forEach((x) => x.setAttribute("aria-pressed", x === t));
       renderKuliner();
     })
   );

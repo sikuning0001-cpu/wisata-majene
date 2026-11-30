@@ -64,7 +64,7 @@ button { font-family: inherit; }
 /* Di permukaan gelap, garis fokus memakai emas agar kontrasnya cukup (WCAG 2.4.13) */
 .hero, .spotlight, .footer, .nav.di-atas, .toast { --fokus: #d9a441; }
 button, a, input, select, textarea, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(29, 43, 90, .12); }
-.spot-count, .chip .n, .slide-count, .kuliner-progress, .result-info { font-variant-numeric: tabular-nums; }
+.spot-count, .chip .n, .slide-count, .result-info { font-variant-numeric: tabular-nums; }
 .reviews p, .card-desc, .cerita-body p { overflow-wrap: anywhere; }
 @media (pointer: fine) { html { overscroll-behavior-y: none; } }
 h1, h2, h3 { text-wrap: balance; }
@@ -278,13 +278,15 @@ h1, h2, h3 { text-wrap: balance; }
 .kuliner .judul-serif { margin-bottom: 22px; }
 .tabs-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 /* Tab kuliner: gaya sama dengan tab kategori dan tab rute */
-.tabs { display: flex; gap: 0 32px; }
+.tabs { display: flex; gap: 0 32px; min-width: 0; margin-bottom: -1px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .carousel-arrows { display: flex; gap: 10px; padding-bottom: 8px; }
 .tab {
   position: relative; cursor: pointer; border: 0; background: none;
   font: 600 .95rem var(--f-sans); color: var(--ink-2); padding: 12px 2px 14px; min-height: 44px; transition: color .2s;
+  flex: none; white-space: nowrap;
 }
-.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--navy-2); transform: scaleX(0); transition: transform .25s ease; }
+.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--navy-2); transform: scaleX(0); transition: transform .25s ease; }
 .tab:hover { color: var(--ink); }
 .tab:hover::after { transform: scaleX(.4); }
 .tab .n { font-size: .72rem; font-weight: 700; margin-left: 3px; vertical-align: super; opacity: .55; font-variant-numeric: tabular-nums; }
@@ -293,9 +295,8 @@ h1, h2, h3 { text-wrap: balance; }
 .tab[aria-pressed="true"] .n { opacity: .8; }
 .kuliner-list { list-style: none; margin: 0; padding: 4px 2px 10px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .kuliner-list::-webkit-scrollbar { display: none; }
-.kuliner-list li { flex: 0 0 max(170px, calc((100% - 90px) / 6)); scroll-snap-align: start; }
-.k-card { width: 100%; height: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: var(--r); overflow: hidden; padding: 0; font: inherit; display: flex; flex-direction: column; }
-.k-card:hover { border-color: var(--navy-2); }
+.kuliner-list li { flex: 0 0 max(250px, calc((100% - 54px) / 4)); scroll-snap-align: start; }
+.k-card { height: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
 .k-top {
   position: relative; overflow: hidden;
   height: 150px; display: grid; place-items: center; color: #fff;
@@ -305,21 +306,18 @@ h1, h2, h3 { text-wrap: balance; }
     var(--sabe);
 }
 .k-top span { font-family: var(--f-serif); font-size: 2.6rem; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
-.k-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .4s ease; }
-.k-card:hover .k-foto { transform: scale(1.05); }
-.k-kredit { display: block; font-size: .72rem; line-height: 1.35; color: var(--ink-2); margin: -6px 0 12px; }
-.k-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-.k-body strong { font-size: 1.05rem; }
-.k-body .ket { color: var(--ink-2); font-size: .88rem; margin: 6px 0 14px; }
-.k-status { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; color: var(--ink-2); }
-.k-status i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-style: normal; font-size: .75rem; }
-.k-card.done .k-status { color: var(--sabe); }
-.k-card.done .k-status i { background: var(--sabe); border-color: var(--sabe); color: #fff; }
-[data-theme="dark"] .k-card.done .k-status { color: #ff8a9a; }
-.kuliner-progress { margin-top: 22px; font-weight: 600; }
-.bar-prog { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 8px; max-width: 360px; }
-.bar-prog i { display: block; height: 100%; background: var(--sabe); transition: width .3s; }
-.kuliner-kosong { padding: 26px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--ink-2); flex: 1 0 100%; }
+.k-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.k-body { padding: 18px 18px 16px; flex: 1; display: flex; flex-direction: column; }
+.k-body h3 { font-size: 1.25rem; margin: 0; line-height: 1.25; }
+.k-lokal { font: italic 400 .9rem var(--f-sans); color: var(--ink-2); }
+.k-body .ket { color: var(--ink); font-size: .92rem; line-height: 1.6; margin: 8px 0 14px; }
+.k-info { margin: 0 0 14px; display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.k-info div { display: grid; grid-template-columns: 4.6rem 1fr; gap: 8px; font-size: .86rem; line-height: 1.45; }
+.k-info dt { font-weight: 700; color: var(--sabe); }
+[data-theme="dark"] .k-info dt { color: #ff8a9a; }
+.k-info dd { margin: 0; color: var(--ink-2); }
+.k-kredit { margin: auto 0 0; font-size: .72rem; line-height: 1.35; color: var(--ink-2); }
+.kuliner-sumber { margin: 18px 0 0; font-size: .82rem; color: var(--ink-2); max-width: 70ch; }
 
 /* ---------- Panduan berkunjung ---------- */
 .panduan { background: var(--soft); }
@@ -471,6 +469,7 @@ h1, h2, h3 { text-wrap: balance; }
   .judul-garis .kicker { letter-spacing: .08em; }
   .tabs-row { flex-wrap: wrap; }
   .carousel-arrows { display: none; }
+  .tabs { gap: 0 22px; }
   .toolbar-end { width: 100%; justify-content: space-between; }
   .kontak-form { grid-template-columns: 1fr; }
   .fakta-jarak { grid-template-columns: 1fr; }
