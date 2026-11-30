@@ -1,9 +1,10 @@
 // =========================================================
 // WISATA MAJENE — app.js
 // Fitur: pencarian, filter kategori, urutkan, favorit,
-// detail (modal), ulasan + rating, panduan rute,
-// kuliner khas per jenis, validasi form,
-// mode gelap, menu mobile, dan tombol kembali ke atas.
+// detail (modal), ulasan + rating, kisah budaya per bab,
+// kuliner khas per jenis, panduan rute, validasi form,
+// penanda bab aktif + progres membaca, mode gelap,
+// menu mobile, dan tombol kembali ke atas.
 // Data disimpan di localStorage browser.
 // =========================================================
 
@@ -72,7 +73,7 @@ function toast(pesan, tombol) {
   }
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), tombol ? 6000 : 2200);
+  toastTimer = setTimeout(() => el.classList.remove("show"), tombol ? 6000 : 4000);
 }
 
 // ---------- Ilustrasi SVG per kategori ----------
@@ -128,11 +129,28 @@ function ilustrasi(t) {
     </svg>`;
 }
 
+// Foto Wikimedia tersedia dalam beberapa lebar baku (500, 960, 1280 px).
+// srcset membuat ponsel mengunduh versi kecil, layar lebar versi besar.
+function srcsetWiki(url) {
+  const m = /\/(\d+)px-/.exec(url || "");
+  if (!m) return "";
+  const maks = Number(m[1]);
+  return [500, 960, 1280]
+    .filter((w) => w <= maks)
+    .map((w) => `${url.replace(/\/\d+px-/, `/${w}px-`)} ${w}w`)
+    .join(", ");
+}
+
+function tagFoto(url, alt, kelas, sizes, lebar = 1280, tinggi = 960) {
+  const set = srcsetWiki(url);
+  return `<img class="${kelas}" src="${escapeHTML(url)}"${set ? ` srcset="${escapeHTML(set)}" sizes="${sizes}"` : ""} alt="${escapeHTML(alt)}" width="${lebar}" height="${tinggi}" loading="lazy" decoding="async" onerror="this.remove()">`;
+}
+
 // Foto dicari di img/<id>.jpg (atau path di field "foto").
 // Jika file foto belum ada, foto dihapus dan ilustrasi di belakangnya yang tampil.
-function gambar(t) {
+function gambar(t, sizes = "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw") {
   const src = t.foto || `img/${t.id}.jpg`;
-  return `${ilustrasi(t)}<img class="foto" src="${escapeHTML(src)}" alt="Foto ${escapeHTML(t.nama)}" width="1280" height="960" loading="lazy" decoding="async" onerror="this.remove()">`;
+  return `${ilustrasi(t)}${tagFoto(src, "Foto " + t.nama, "foto", sizes)}`;
 }
 
 const IKON = {
@@ -181,7 +199,7 @@ function kartu(t) {
 
   return `
   <article class="card ${besar ? "unggulan" : ""}">
-    <div class="card-art">${gambar(t)}</div>
+    <div class="card-art">${gambar(t, besar ? "(max-width: 767px) 100vw, 66vw" : undefined)}</div>
     <span class="tag">${KATEGORI[t.kategori].label}</span>
     <div class="icon-btns">
       <button class="icon-btn fav ${fav ? "on" : ""}" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav ? "Hapus dari favorit" : "Tambah ke favorit"}: ${escapeHTML(t.nama)}" title="Favorit">${IKON.hati}</button>
@@ -249,7 +267,7 @@ function renderKuliner() {
   $("#kulinerList").innerHTML = daftar
     .map(
       (k) => `<li><article class="k-card">
-        <div class="k-top"><span aria-hidden="true">${escapeHTML(k.nama.charAt(0))}</span>${k.foto ? `<img class="k-foto" src="${escapeHTML(k.foto)}" alt="Foto ${escapeHTML(k.nama)}" width="960" height="720" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+        <div class="k-top"><span aria-hidden="true">${escapeHTML(k.nama.charAt(0))}</span>${k.foto ? tagFoto(k.foto, "Foto " + k.nama, "k-foto", "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw", 960, 720) : ""}</div>
         <div class="k-body">
           <h3>${escapeHTML(k.nama)}${k.lokal ? ` <span class="k-lokal">(${escapeHTML(k.lokal)})</span>` : ""}</h3>
           <p class="ket">${escapeHTML(k.ket)}</p>
@@ -263,11 +281,6 @@ function renderKuliner() {
     const n = t.querySelector(".n");
     if (n) n.textContent = KULINER_KHAS.filter(JENIS_KULINER[t.dataset.tab]).length;
   });
-  $("#kulinerList").scrollLeft = 0;
-  requestAnimationFrame(() => {
-    const l = $("#kulinerList");
-    $("#kulinerArrows").hidden = l.scrollWidth <= l.clientWidth + 2;
-  });
 }
 
 // ---------- Modal detail + ulasan ----------
@@ -280,7 +293,7 @@ function bukaDetail(id) {
   const peta = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(t.nama + ", Majene, Sulawesi Barat");
 
   $("#modalBody").innerHTML = `
-    <div class="m-art">${gambar(t)}</div>
+    <div class="m-art">${gambar(t, "(max-width: 820px) 100vw, 780px")}</div>
     <div class="m-content">
       <h2 id="mTitle">${escapeHTML(t.nama)}</h2>
       <div class="m-meta">
@@ -307,14 +320,14 @@ function bukaDetail(id) {
         </fieldset>
         <div class="row">
           <div class="field">
-            <label for="rNama">Nama</label>
+            <label for="rNama">Nama <span class="opsional">(opsional)</span></label>
             <input id="rNama" name="nama-ulasan" type="text" maxlength="40" autocomplete="name">
           </div>
         </div>
         <div class="field">
           <label for="rIsi">Ulasan</label>
-          <textarea id="rIsi" name="isi-ulasan" rows="3" maxlength="300"></textarea>
-          <span class="err" id="rErr"></span>
+          <textarea id="rIsi" name="isi-ulasan" rows="3" maxlength="300" aria-describedby="rErr"></textarea>
+          <span class="err" id="rErr" role="alert"></span>
         </div>
         <button class="btn" type="submit">Kirim ulasan</button>
       </form>
@@ -371,21 +384,28 @@ function tutupModal() {
 }
 
 // ---------- Form kontak ----------
+const ATURAN_KONTAK = [
+  ["kNama", (v) => v.length >= 3, "Nama minimal 3 huruf."],
+  ["kEmail", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Masukkan email yang valid, contoh: nama@gmail.com."],
+  ["kPesan", (v) => v.length >= 10, "Tulis usulan minimal 10 karakter."],
+];
+
+// Cek satu kolom; pesan error tampil di bawah kolom dan terhubung lewat aria-describedby
+function cekKolom([id, uji, pesan]) {
+  const input = $("#" + id);
+  const ok = uji(input.value.trim());
+  input.setAttribute("aria-invalid", !ok);
+  $("#" + id + "Err").textContent = ok ? "" : pesan;
+  return ok;
+}
+
 function validasiKontak(e) {
   e.preventDefault();
-  const cek = [
-    ["kNama", (v) => v.length >= 3, "Nama minimal 3 huruf."],
-    ["kEmail", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Masukkan email yang valid, contoh: nama@gmail.com."],
-    ["kPesan", (v) => v.length >= 10, "Tulis usulan minimal 10 karakter."],
-  ];
   let valid = true;
-  cek.forEach(([id, uji, pesan]) => {
-    const input = $("#" + id);
-    const ok = uji(input.value.trim());
-    input.setAttribute("aria-invalid", !ok);
-    $("#" + id + "Err").textContent = ok ? "" : pesan;
+  ATURAN_KONTAK.forEach((aturan) => {
+    const ok = cekKolom(aturan);
     if (!ok && valid) {
-      input.focus();
+      $("#" + aturan[0]).focus();
       valid = false;
     }
   });
@@ -396,13 +416,21 @@ function validasiKontak(e) {
   usulan.push({ nama, email: $("#kEmail").value.trim(), pesan: $("#kPesan").value.trim(), waktu: new Date().toISOString() });
   simpan.taruh("usulan", usulan);
   e.target.reset();
+  ATURAN_KONTAK.forEach(([id]) => $("#" + id).removeAttribute("aria-invalid"));
   $("#kontakOk").textContent = `Terima kasih, ${nama}. Usulanmu sudah tersimpan.`;
 }
 
 // ---------- Tema gelap/terang ----------
+const IKON_TEMA = {
+  bulan: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>`,
+  matahari: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+
 function terapkanTema(tema) {
   document.documentElement.dataset.theme = tema;
-  $("#themeBtn").setAttribute("aria-label", tema === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+  const tombol = $("#themeBtn");
+  tombol.setAttribute("aria-label", tema === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+  tombol.innerHTML = tema === "dark" ? IKON_TEMA.matahari : IKON_TEMA.bulan;
   simpan.taruh("tema", tema);
 }
 
@@ -480,8 +508,16 @@ function pasangEvent() {
     }
   });
 
-  // Kontak
+  // Kontak: setelah kolom ditinggalkan atau sudah pernah error, cek ulang saat diketik
   $("#kontakForm").addEventListener("submit", validasiKontak);
+  ATURAN_KONTAK.forEach((aturan) => {
+    const input = $("#" + aturan[0]);
+    input.addEventListener("blur", () => { if (input.value.trim()) cekKolom(aturan); });
+    input.addEventListener("input", () => {
+      $("#kontakOk").textContent = "";
+      if (input.getAttribute("aria-invalid") === "true") cekKolom(aturan);
+    });
+  });
   window.addEventListener("beforeunload", (e) => {
     const terisi = ["kNama", "kEmail", "kPesan"].some((id) => $("#" + id).value.trim());
     if (terisi) { e.preventDefault(); e.returnValue = ""; }
@@ -497,7 +533,7 @@ function pasangEvent() {
     const buka = e.currentTarget.getAttribute("aria-expanded") !== "true";
     e.currentTarget.setAttribute("aria-expanded", buka);
     $("#navMenu").classList.toggle("open", buka);
-    $("#nav").classList.toggle("di-atas", !buka && window.scrollY < $("#beranda").offsetHeight - 80);
+    aturNavbar();
   });
   $$("#navMenu a").forEach((a) =>
     a.addEventListener("click", () => {
@@ -506,13 +542,54 @@ function pasangEvent() {
     })
   );
 
-  // Navbar & tombol ke atas saat menggulir
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-    $("#nav").classList.toggle("di-atas", y < $("#beranda").offsetHeight - 80 && !$("#navMenu").classList.contains("open"));
-    $("#toTop").classList.toggle("show", y > 600);
-  }, { passive: true });
   $("#toTop").addEventListener("click", () => window.scrollTo({ top: 0 }));
+}
+
+// ---------- Navbar: transparan di atas foto, bab aktif, progres membaca ----------
+let heroTerlihat = true;
+function aturNavbar() {
+  const menuBuka = $("#navMenu").classList.contains("open");
+  $("#nav").classList.toggle("di-atas", heroTerlihat && !menuBuka);
+  $("#toTop").classList.toggle("show", !heroTerlihat);
+}
+
+function pasangNavigasiBab() {
+  // Navbar berubah putih begitu foto pembuka tertutup navbar
+  new IntersectionObserver(
+    ([e]) => { heroTerlihat = e.isIntersecting; aturNavbar(); },
+    { rootMargin: "-80px 0px 0px 0px" }
+  ).observe($("#beranda"));
+
+  // Tandai menu bab yang sedang dibaca (bagian yang melewati tengah layar)
+  const tautan = $$("#navMenu a");
+  const bagian = tautan.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+  const tandai = (id) =>
+    tautan.forEach((a) => {
+      if (id && a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  const pengamat = new IntersectionObserver(
+    (entri) => entri.forEach((e) => { if (e.isIntersecting) tandai(e.target.id); }),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  bagian.forEach((b) => pengamat.observe(b));
+  // Di atas foto pembuka belum ada bab aktif
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && e.intersectionRatio > .5) tandai(null);
+  }, { threshold: [0, .5, 1] }).observe($("#beranda"));
+
+  // Garis progres membaca di bawah navbar, diperbarui sekali per frame
+  const garis = $("#navProgress");
+  let antre = false;
+  const perbarui = () => {
+    const maks = document.documentElement.scrollHeight - window.innerHeight;
+    garis.style.transform = `scaleX(${maks > 0 ? Math.min(window.scrollY / maks, 1) : 0})`;
+    antre = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!antre) { antre = true; requestAnimationFrame(perbarui); }
+  }, { passive: true });
+  perbarui();
 }
 
 // ---------- Slider beranda: foto penuh + deretan nama ----------
@@ -544,6 +621,8 @@ function tampilSlide(n) {
       return `<button class="ticker-name ${kelas}" data-slide="${k}" ${d === 0 ? 'aria-current="true"' : ""}>${escapeHTML(t.singkat || t.nama)}</button>`;
     })
     .join("");
+  const aktif = cariTempat(slider.ids[slider.i]);
+  $("#slideDetail").textContent = `Tentang ${aktif.singkat || aktif.nama}`;
 }
 
 function mulaiSlider() {
@@ -552,49 +631,23 @@ function mulaiSlider() {
   slider.timer = setInterval(() => tampilSlide(slider.i + 1), 6000);
 }
 
-// ---------- Spotlight: Ciri Khas Majene ----------
+// ---------- Bab 1: kisah budaya (foto dan teks bergantian) ----------
 function renderCerita() {
-  $("#ceritaTrack").innerHTML = CERITA.map(
-    (c) => `<article class="cerita-card" style="background-image:url('${escapeHTML(c.foto)}')">
-      <div class="cerita-body">
-        <p class="cerita-label">${escapeHTML(c.label)}</p>
+  $("#ceritaList").innerHTML = CERITA.map((c) => {
+    const t = cariTempat(c.tempat);
+    return `<li class="kisah-item">
+      <figure class="kisah-foto">
+        <div class="bingkai">${tagFoto(c.foto, c.alt || c.judul, "", "(max-width: 767px) 100vw, 58vw")}</div>
+        <figcaption>${escapeHTML(c.kredit)}</figcaption>
+      </figure>
+      <div class="kisah-teks">
+        <p class="kisah-label">${escapeHTML(c.label)}</p>
         <h3>${escapeHTML(c.judul)}</h3>
         <p>${escapeHTML(c.isi)}</p>
-        <p class="kredit">${escapeHTML(c.kredit)}</p>
-        <button data-detail="${c.tempat}">Lihat tempatnya</button>
+        ${t ? `<button class="btn-outline light" data-detail="${t.id}">Lihat ${escapeHTML(t.singkat || t.nama)}</button>` : ""}
       </div>
-    </article>`
-  ).join("");
-  updateCeritaCount();
-}
-
-function ceritaAktif() {
-  const track = $("#ceritaTrack");
-  const maks = track.scrollWidth - track.clientWidth;
-  if (maks > 0 && track.scrollLeft >= maks - 4) return CERITA.length - 1;
-  const kartu = $$(".cerita-card", track);
-  let terdekat = 0, jarak = Infinity;
-  kartu.forEach((k, n) => {
-    const d = Math.abs(k.offsetLeft - kartu.at(0).offsetLeft - track.scrollLeft);
-    if (d < jarak) { jarak = d; terdekat = n; }
-  });
-  return terdekat;
-}
-
-function updateCeritaCount() {
-  const n = ceritaAktif();
-  const pad = (x) => String(x).padStart(2, "0");
-  $("#ceritaCount").innerHTML = `${pad(n + 1)} <small>/ ${pad(CERITA.length)}</small>`;
-  $("#ceritaBar").style.width = `${((n + 1) / CERITA.length) * 100}%`;
-  $("#ceritaPrev").disabled = n === 0;
-  $("#ceritaNext").disabled = n === CERITA.length - 1;
-}
-
-function geserCerita(arah) {
-  const track = $("#ceritaTrack");
-  const kartu = $$(".cerita-card", track);
-  const tujuan = kartu.at(Math.min(Math.max(ceritaAktif() + arah, 0), kartu.length - 1));
-  track.scrollTo({ left: tujuan.offsetLeft - kartu.at(0).offsetLeft, behavior: kurangiGerak ? "auto" : "smooth" });
+    </li>`;
+  }).join("");
 }
 
 function pasangEventTambahan() {
@@ -619,23 +672,12 @@ function pasangEventTambahan() {
   hero.addEventListener("mouseleave", mulaiSlider);
   hero.addEventListener("focusin", () => clearInterval(slider.timer));
 
-  $("#ceritaPrev").addEventListener("click", () => geserCerita(-1));
-  $("#ceritaNext").addEventListener("click", () => geserCerita(1));
-  let jedaScroll;
-  $("#ceritaTrack").addEventListener("scroll", () => {
-    clearTimeout(jedaScroll);
-    jedaScroll = setTimeout(updateCeritaCount, 80);
-  }, { passive: true });
-  $("#ceritaTrack").addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); geserCerita(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); geserCerita(-1); }
-  });
-  $("#ceritaTrack").addEventListener("click", (e) => {
+  $("#ceritaList").addEventListener("click", (e) => {
     const b = e.target.closest("[data-detail]");
     if (b) bukaDetail(b.dataset.detail);
   });
 
-  // Kuliner: tab dan panah geser
+  // Kuliner: tab jenis
   $$(".tabs .tab").forEach((t) =>
     t.addEventListener("click", () => {
       state.kulinerTab = t.dataset.tab;
@@ -643,13 +685,6 @@ function pasangEventTambahan() {
       renderKuliner();
     })
   );
-  window.addEventListener("resize", () => {
-    const l = $("#kulinerList");
-    $("#kulinerArrows").hidden = l.scrollWidth <= l.clientWidth + 2;
-  });
-  const geserKuliner = (arah) => $("#kulinerList").scrollBy({ left: arah * 250, behavior: kurangiGerak ? "auto" : "smooth" });
-  $("#kulinerPrev").addEventListener("click", () => geserKuliner(-1));
-  $("#kulinerNext").addEventListener("click", () => geserKuliner(1));
 }
 
 // ---------- Panduan berkunjung: tab rute ----------
@@ -687,6 +722,7 @@ function init() {
   renderCerita();
   pasangEventTambahan();
   pasangTabRute();
+  pasangNavigasiBab();
 }
 
 document.addEventListener("DOMContentLoaded", init);

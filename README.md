@@ -6,17 +6,31 @@ Project UAS mata kuliah **Pemrograman Web**, Prodi Informatika, Universitas Sula
 
 **Lihat website:** https://sikuning0001-cpu.github.io/wisata-majene/
 
-## Fitur
+## Alur halaman
 
-- Beranda berupa foto destinasi unggulan yang bergeser, dengan tombol jeda
-- Pencarian, filter kategori (Pantai, Sejarah, Religi, Kuliner), dan pengurutan
-- Detail tempat: deskripsi, aktivitas, tips, lokasi di Google Maps, serta ulasan dan rating
-- Favorit yang tersimpan di browser
-- Sorotan budaya "Ciri Khas Majene" (Sandeq, Kerajaan Banggae, tradisi Mammunuq, nelayan Mandar)
-- Daftar kuliner khas Mandar yang bisa dicentang
-- Panduan berkunjung: cara menuju Majene lewat darat dan udara, waktu terbaik, dan tips
-- Form usulan tempat dengan validasi
-- Mode gelap dan tampilan responsif untuk HP
+Halaman disusun seperti cerita, dengan pola *scroll-triggered storytelling* dari skill UI/UX Pro Max:
+
+1. **Pembuka**: judul, foto destinasi unggulan yang bergeser (bisa dijeda), dan tombol "Mulai menjelajah"
+2. **Bab 1, Kenali Majene**: kisah Sandeq, Kerajaan Banggae, tradisi Mammunuq, dan nelayan Mandar
+3. **Bab 2, Kunjungi Majene**: daftar destinasi dengan pencarian, filter kategori, urutan, favorit, serta detail, ulasan, dan rating
+4. **Bab 3, Kuliner Khas Mandar**: penjelasan tiap hidangan, bisa disaring per jenis
+5. **Bab 4, Panduan Berkunjung**: rute darat dan udara, waktu terbaik, dan tips
+6. **Ajakan akhir**: buka Majene di Google Maps atau usulkan tempat baru lewat form
+
+Setiap bab punya warna latar sendiri dan tautan ke bab berikutnya. Menu atas menandai bab yang sedang dibaca, dan garis tipis di bawahnya menunjukkan progres membaca.
+
+## Standar UI/UX yang diterapkan
+
+Hasil audit dengan aturan skill UI/UX Pro Max:
+
+- Kontras teks minimal 4.5:1 dan garis kolom input minimal 3:1, di mode terang maupun gelap
+- Semua tombol dan tautan minimal 44 px agar mudah disentuh di HP
+- Ikon memakai SVG, bukan karakter teks atau emoji
+- Tidak ada geser menyamping di konten utama; kartu tersusun dalam grid
+- Gambar responsif (`srcset` 500/960/1280 px) dan dimuat saat dibutuhkan (`loading="lazy"`)
+- Error form tampil di bawah kolomnya, terhubung lewat `aria-describedby`, dan dicek ulang saat diketik
+- Animasi dimatikan bila pengguna memilih "kurangi gerakan", slider bisa dijeda
+- Breakpoint 768 px dan 1024 px; diuji di lebar 375, 768, 1024, dan 1440 px
 
 ## Teknologi
 

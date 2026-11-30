@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wisata Majene — Jelajahi Pesisir Mandar</title>
-  <meta name="description" content="Panduan interaktif tempat wisata di Kabupaten Majene, Sulawesi Barat.">
+  <title>Wisata Majene — Pesisir Para Pelaut Mandar</title>
+  <meta name="description" content="Kenali Majene, Sulawesi Barat: budaya Mandar, pantai dan situs sejarah, kuliner khas, serta panduan menuju ke sana.">
   <meta name="theme-color" content="#020b22">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 4L20 30L6 30Z%27 fill=%27%23b3263a%27/%3E%3Cpath d=%27M21 9L21 30L32 30Z%27 fill=%27%23d9a441%27/%3E%3Cpath d=%27M4 32H36L32 37H8Z%27 fill=%27%23020b22%27/%3E%3C/svg%3E">
   <meta name="color-scheme" content="light dark">
@@ -16,20 +16,20 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#jelajah">Lewati ke daftar wisata</a>
+  <a class="skip" href="#cerita">Lewati ke isi utama</a>
 
-  <!-- ============ NAVBAR (transparan di atas foto, putih saat digulir) ============ -->
+  <!-- ============ NAVBAR: transparan di atas foto, putih saat digulir ============ -->
   <header class="nav di-atas" id="nav">
     <div class="nav-inner">
-      <a href="#beranda" class="brand" aria-label="Wisata Majene, ke beranda">Wisata Majene</a>
+      <a href="#beranda" class="brand" aria-label="Wisata Majene, ke awal halaman">Wisata Majene</a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
         <span class="sr">Buka menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
       </button>
-      <nav id="navMenu" class="nav-menu">
-        <a href="#jelajah">Destinasi</a>
+      <nav id="navMenu" class="nav-menu" aria-label="Bagian halaman">
         <a href="#cerita">Kenali Majene</a>
+        <a href="#jelajah">Destinasi</a>
         <a href="#kuliner">Kuliner</a>
-        <a href="#panduan">Panduan Berkunjung</a>
+        <a href="#panduan">Panduan</a>
         <a href="#kontak">Kontak</a>
       </nav>
       <div class="nav-tools">
@@ -45,40 +45,68 @@
         </span>
       </div>
     </div>
+    <div class="nav-progress" aria-hidden="true"><i id="navProgress"></i></div>
   </header>
 
   <main>
-    <!-- ============ HERO: foto penuh + deretan nama destinasi ============ -->
-    <section class="hero" id="beranda" aria-roledescription="carousel" aria-label="Destinasi unggulan Majene">
-      <h1 class="sr">Wisata Majene, Sulawesi Barat</h1>
-      <div class="hero-slides" id="heroSlides"></div>
+    <!-- ============ PEMBUKA: foto penuh + judul + deretan nama destinasi ============ -->
+    <section class="hero" id="beranda" aria-labelledby="judulUtama">
+      <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-bottom">
-        <div class="ticker">
-          <button class="round" id="slidePrev" aria-label="Destinasi sebelumnya">&#8249;</button>
-          <div class="ticker-body">
-            <div class="ticker-line" aria-hidden="true"><span class="ticker-pointer"></span></div>
-            <div class="ticker-names" id="tickerNames" role="group" aria-label="Pilih destinasi"></div>
-          </div>
-          <button class="round" id="slideNext" aria-label="Destinasi berikutnya">&#8250;</button>
+      <div class="hero-isi">
+        <div class="hero-intro">
+          <p class="hero-lokasi">Kabupaten Majene, Sulawesi Barat</p>
+          <h1 id="judulUtama">Pesisir para pelaut Mandar</h1>
+          <p class="hero-lead">Pantai karang, jejak Kerajaan Banggae, dan dapur ikan terbang. Ikuti ceritanya dari laut sampai ke meja makan.</p>
+          <a class="btn btn-terang" href="#cerita">Mulai menjelajah</a>
         </div>
-        <div class="hero-actions">
-          <button class="btn-outline light" id="slideDetail">Selengkapnya <span aria-hidden="true">&rarr;</span></button>
-          <button class="round kecil" id="slidePause" aria-label="Hentikan pergantian foto" aria-pressed="false">
-            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
-            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-          </button>
+        <div class="hero-bottom" role="group" aria-roledescription="carousel" aria-label="Foto destinasi unggulan">
+          <div class="ticker">
+            <button class="round" id="slidePrev" aria-label="Foto destinasi sebelumnya">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ticker-body">
+              <div class="ticker-line" aria-hidden="true"><span class="ticker-pointer"></span></div>
+              <div class="ticker-names" id="tickerNames" role="group" aria-label="Pilih destinasi"></div>
+            </div>
+            <button class="round" id="slideNext" aria-label="Foto destinasi berikutnya">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-outline light" id="slideDetail">Lihat detail</button>
+            <button class="round kecil" id="slidePause" aria-label="Hentikan pergantian foto" aria-pressed="false">
+              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ KUNJUNGI MAJENE (destinasi) ============ -->
-    <section class="section kunjungi" id="jelajah">
+    <!-- ============ BAB 1: KENALI MAJENE ============ -->
+    <section class="bab bab-gelap" id="cerita" aria-labelledby="judulCerita" tabindex="-1">
       <div class="wrap">
-        <div class="judul-garis">
-          <p class="kicker">Temukan destinasi dan atraksi terbaik</p>
-          <h2>Kunjungi Majene</h2>
-        </div>
+        <header class="bab-kepala">
+          <p class="bab-no">Bab 1</p>
+          <h2 id="judulCerita">Kenali Majene</h2>
+          <p class="bab-lead">Orang Mandar hidup dari laut. Tradisi bahari, jejak kerajaan, dan kehidupan nelayan masih terasa di pesisir Majene hingga kini.</p>
+        </header>
+        <ol class="kisah" id="ceritaList"></ol>
+        <a class="lanjut" href="#jelajah">Lanjut ke Bab 2: tempat yang bisa dikunjungi
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ BAB 2: KUNJUNGI MAJENE (destinasi) ============ -->
+    <section class="bab bab-destinasi" id="jelajah" aria-labelledby="judulJelajah">
+      <div class="wrap">
+        <header class="bab-kepala">
+          <p class="bab-no">Bab 2</p>
+          <h2 id="judulJelajah">Kunjungi Majene</h2>
+          <p class="bab-lead">Dari pantai pasir putih sampai makam raja Banggae. Saring sesuai minatmu, simpan yang kamu suka, lalu buka detail tiap tempat.</p>
+        </header>
 
         <div class="toolbar" role="region" aria-label="Filter tempat wisata">
           <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
@@ -104,62 +132,41 @@
 
         <p class="result-info" id="resultInfo" aria-live="polite"></p>
         <div class="grid" id="grid"></div>
+        <a class="lanjut" href="#kuliner">Lanjut ke Bab 3: kuliner khas Mandar
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </section>
 
-    <!-- ============ SPOTLIGHT: Ciri Khas Majene ============ -->
-    <section class="spotlight" id="cerita">
-      <div class="spot-inner">
-        <div class="spot-left">
-          <p class="kicker">Sorotan</p>
-          <h2>Ciri Khas Majene</h2>
-          <p>Kenali keunikan budaya Mandar melalui tradisi bahari, jejak kerajaan, dan kehidupan pesisir yang masih terasa hingga kini.</p>
-          <a class="btn-outline light" href="#jelajah">Temukan Destinasi <span aria-hidden="true">&rarr;</span></a>
-          <div class="spot-progress">
-            <div class="progress-bar" aria-hidden="true"><i id="ceritaBar"></i></div>
-            <div class="spot-nav">
-              <span class="spot-count" id="ceritaCount"></span>
-              <div>
-                <button class="arrow" id="ceritaPrev" aria-label="Cerita sebelumnya">&#8249;</button>
-                <button class="arrow" id="ceritaNext" aria-label="Cerita berikutnya">&#8250;</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="spot-track" id="ceritaTrack" tabindex="0" aria-label="Daftar cerita, geser ke samping"></div>
-      </div>
-    </section>
-
-    <!-- ============ KULINER (carousel kartu) ============ -->
-    <section class="section kuliner" id="kuliner">
+    <!-- ============ BAB 3: KULINER KHAS MANDAR ============ -->
+    <section class="bab bab-kuliner" id="kuliner" aria-labelledby="judulKuliner">
       <div class="wrap">
-        <h2 class="judul-serif">Kuliner Khas Mandar</h2>
-        <div class="tabs-row">
-          <div class="tabs" role="group" aria-label="Jenis kuliner">
-            <button class="tab" data-tab="semua" aria-pressed="true">Semua kuliner<span class="n"></span></button>
-            <button class="tab" data-tab="hidangan" aria-pressed="false">Lauk &amp; makanan pokok<span class="n"></span></button>
-            <button class="tab" data-tab="kue" aria-pressed="false">Kue &amp; jajanan<span class="n"></span></button>
-          </div>
-          <div class="carousel-arrows" id="kulinerArrows">
-            <button class="round dark" id="kulinerPrev" aria-label="Geser ke kiri">&#8249;</button>
-            <button class="round dark" id="kulinerNext" aria-label="Geser ke kanan">&#8250;</button>
-          </div>
+        <header class="bab-kepala">
+          <p class="bab-no">Bab 3</p>
+          <h2 id="judulKuliner">Kuliner Khas Mandar</h2>
+          <p class="bab-lead">Dapur Mandar banyak memakai ikan laut, singkong, dan kelapa. Ini enam hidangan yang patut dicicipi selama di Majene.</p>
+        </header>
+        <div class="tabs" role="group" aria-label="Jenis kuliner">
+          <button class="tab" data-tab="semua" aria-pressed="true">Semua kuliner<span class="n"></span></button>
+          <button class="tab" data-tab="hidangan" aria-pressed="false">Lauk &amp; makanan pokok<span class="n"></span></button>
+          <button class="tab" data-tab="kue" aria-pressed="false">Kue &amp; jajanan<span class="n"></span></button>
         </div>
         <ul class="kuliner-list" id="kulinerList"></ul>
         <p class="kuliner-sumber">Penjelasan dirangkum dari Indonesia.travel, GNFI, Metro TV, Wikipedia bahasa Indonesia, dan penelitian Universitas Sulawesi Barat. Sebagian foto hanya ilustrasi.</p>
+        <a class="lanjut" href="#panduan">Lanjut ke Bab 4: cara menuju Majene
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </section>
 
-    <!-- ============ PANDUAN BERKUNJUNG ============ -->
-    <section class="section panduan" id="panduan">
+    <!-- ============ BAB 4: PANDUAN BERKUNJUNG ============ -->
+    <section class="bab bab-panduan" id="panduan" aria-labelledby="judulPanduan">
       <div class="wrap">
-        <div class="judul-baris">
-          <div>
-            <p class="kicker">Sebelum berangkat</p>
-            <h2 class="judul-serif">Panduan Berkunjung</h2>
-          </div>
-          <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Majene%2C+Sulawesi+Barat" target="_blank" rel="noopener">Lihat Majene di peta <span aria-hidden="true">&rarr;</span></a>
-        </div>
+        <header class="bab-kepala">
+          <p class="bab-no">Bab 4</p>
+          <h2 id="judulPanduan">Panduan Berkunjung</h2>
+          <p class="bab-lead">Majene tidak punya bandara, jadi perjalanan selalu diakhiri lewat darat. Ini rute dan tips sebelum berangkat.</p>
+        </header>
 
         <div class="fakta-jarak">
           <div><strong>143 km</strong><span>dari Mamuju, ibu kota Sulawesi Barat</span></div>
@@ -203,7 +210,7 @@
             <ul class="tips">
               <li>Berpakaian sopan saat berkunjung ke makam dan masjid tua. Jangan menginjak atau mencoret nisan karena situsnya cagar budaya.</li>
               <li>Bawa air minum dan bekal ke pantai, lalu bawa pulang sampahmu.</li>
-              <li>Cicipi ikan terbang (tuing-tuing), jepa, dan bau piapi di warung lokal.</li>
+              <li>Cicipi ikan terbang (tuing-tuing), jepa, dan bau peapi di warung lokal.</li>
               <li>Cek cuaca dan kondisi jalan sebelum berangkat, terutama saat musim hujan.</li>
             </ul>
           </article>
@@ -211,28 +218,40 @@
       </div>
     </section>
 
+    <!-- ============ PUNCAK: ajakan akhir ============ -->
+    <section class="puncak" id="berangkat" aria-labelledby="judulPuncak">
+      <div class="wrap puncak-inner">
+        <h2 id="judulPuncak">Siap menyusuri pesisir Mandar?</h2>
+        <p>Simpan tempat favoritmu di Bab 2, cek rutenya di Bab 4, lalu buka peta untuk mulai merencanakan perjalanan.</p>
+        <div class="puncak-aksi">
+          <a class="btn btn-terang" href="https://www.google.com/maps/search/?api=1&amp;query=Majene%2C+Sulawesi+Barat" target="_blank" rel="noopener">Buka Majene di Google Maps</a>
+          <a class="tautan-terang" href="#kontak">Atau usulkan tempat yang belum ada</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ KONTAK ============ -->
-    <section class="section kontak" id="kontak">
+    <section class="section kontak" id="kontak" aria-labelledby="judulKontak">
       <div class="wrap kontak-inner">
         <div>
-          <h2 class="judul-serif">Punya Rekomendasi Tempat?</h2>
-          <p class="hint-dark">Kirim usulan tempat wisata Majene yang belum ada di daftar ini.</p>
+          <h2 class="judul-serif" id="judulKontak">Punya rekomendasi tempat?</h2>
+          <p class="hint-dark">Kirim usulan tempat wisata Majene yang belum ada di daftar ini. Semua kolom wajib diisi.</p>
         </div>
         <form id="kontakForm" class="kontak-form" novalidate>
           <div class="field">
             <label for="kNama">Nama</label>
-            <input id="kNama" name="nama" type="text" autocomplete="name" required>
-            <span class="err" id="kNamaErr"></span>
+            <input id="kNama" name="nama" type="text" autocomplete="name" required aria-describedby="kNamaErr">
+            <span class="err" id="kNamaErr" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="kEmail">Email</label>
-            <input id="kEmail" name="email" type="email" autocomplete="email" spellcheck="false" inputmode="email" required>
-            <span class="err" id="kEmailErr"></span>
+            <input id="kEmail" name="email" type="email" autocomplete="email" spellcheck="false" inputmode="email" required aria-describedby="kEmailErr">
+            <span class="err" id="kEmailErr" aria-live="polite"></span>
           </div>
           <div class="field full">
             <label for="kPesan">Usulan tempat dan alasannya</label>
-            <textarea id="kPesan" name="usulan" rows="4" required></textarea>
-            <span class="err" id="kPesanErr"></span>
+            <textarea id="kPesan" name="usulan" rows="4" required aria-describedby="kPesanErr"></textarea>
+            <span class="err" id="kPesanErr" aria-live="polite"></span>
           </div>
           <button class="btn" type="submit">Kirim usulan</button>
           <p class="form-ok" id="kontakOk" role="status"></p>
@@ -252,19 +271,19 @@
         <p class="footer-name">Wisata Majene</p>
       </div>
       <div class="footer-col">
-        <h3>Jelajahi</h3>
-        <a href="#jelajah">Destinasi</a>
+        <h2>Jelajahi</h2>
         <a href="#cerita">Kenali Majene</a>
-        <a href="#kuliner">Kuliner Khas</a>
+        <a href="#jelajah">Destinasi</a>
+        <a href="#kuliner">Kuliner khas</a>
       </div>
       <div class="footer-col">
-        <h3>Informasi</h3>
-        <a href="#panduan">Panduan Berkunjung</a>
-        <a href="#kontak">Usulkan Tempat</a>
+        <h2>Informasi</h2>
+        <a href="#panduan">Panduan berkunjung</a>
+        <a href="#kontak">Usulkan tempat</a>
         <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Sumber foto: Wikimedia Commons</a>
       </div>
       <div class="footer-col">
-        <h3>Tentang Proyek</h3>
+        <h2>Tentang proyek</h2>
         <p>Project UAS Pemrograman Web</p>
         <p>Prodi Informatika</p>
         <p>Universitas Sulawesi Barat</p>
@@ -274,14 +293,16 @@
   </footer>
 
   <button class="to-top" id="toTop" aria-label="Kembali ke atas">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
   <!-- ============ MODAL DETAIL ============ -->
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-box" tabindex="-1">
-      <button class="modal-close" data-close aria-label="Tutup detail">&times;</button>
+      <button class="modal-close" data-close aria-label="Tutup detail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
       <div id="modalBody"></div>
     </div>
   </div>
