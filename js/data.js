@@ -147,8 +147,8 @@ const KULINER_KHAS = [
       ["Bahan", "Singkong parut dan kelapa parut"],
       ["Disantap", "Bersama bau peapi, ikan bakar, dan sambal"],
     ],
-    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Elaboraciondelcasabe.jpg/960px-Elaboraciondelcasabe.jpg",
-    kredit: "Foto ilustrasi: roti pipih singkong yang dipanggang di atas tungku (casabe, Venezuela). Inespm, CC BY-SA 3.0",
+    foto: "img/kuliner-jepa.jpg",
+    kredit: "Foto: sumber internet",
   },
   {
     nama: "Bau Peapi",
@@ -170,8 +170,8 @@ const KULINER_KHAS = [
       ["Bahan", "Ikan cakalang atau ikan terbang"],
       ["Disantap", "Dengan buras atau ketupat, biasanya di acara pernikahan dan akikah"],
     ],
-    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Thai_fish_cake.JPG/960px-Thai_fish_cake.JPG",
-    kredit: "Foto ilustrasi: perkedel ikan goreng (thot man pla, Thailand). Terence Ong, CC BY 2.5",
+    foto: "img/kuliner-pupu.jpg",
+    kredit: "Foto: sumber internet",
   },
   {
     nama: "Kue Paso",
@@ -181,8 +181,8 @@ const KULINER_KHAS = [
       ["Bahan", "Tepung beras, santan, gula aren cair"],
       ["Rasa", "Manis dari gula aren, gurih dari santan"],
     ],
-    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cerorot.jpg/960px-Cerorot.jpg",
-    kredit: "Foto ilustrasi: cerorot, kue kerucut dari tepung beras dan santan berbungkus daun. Wiendietry Rusli, CC BY 2.0",
+    foto: "img/kuliner-kue-paso.jpg",
+    kredit: "Foto: sumber internet",
   },
   {
     nama: "Roti Pawa",
