@@ -55,4 +55,4 @@ wisata-majene/
 
 ## Sumber foto
 
-Semua foto berasal dari Wikimedia Commons dengan lisensi CC BY-SA 3.0 atau 4.0. Nama fotografer tercantum di jendela detail setiap tempat.
+Semua foto berasal dari Wikimedia Commons dengan lisensi Creative Commons (CC BY atau CC BY-SA). Nama fotografer dan lisensinya tercantum di jendela detail setiap tempat dan di kartu kuliner. Foto yang tidak diambil di lokasi atau bukan makanan aslinya diberi keterangan "foto ilustrasi".
