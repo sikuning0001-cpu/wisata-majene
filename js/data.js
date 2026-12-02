@@ -7,10 +7,10 @@
 // ===============================================
 
 const KATEGORI = {
-  pantai: { label: "Pantai", warna: "#1f6f8b" },
-  sejarah: { label: "Sejarah", warna: "#8a5a2b" },
-  religi: { label: "Religi", warna: "#2f6b4f" },
-  kuliner: { label: "Kuliner", warna: "#b3263a" },
+  pantai: { label: "Pantai" },
+  sejarah: { label: "Sejarah" },
+  religi: { label: "Religi" },
+  kuliner: { label: "Kuliner" },
 };
 
 const TEMPAT_WISATA = [
