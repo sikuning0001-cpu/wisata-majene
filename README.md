@@ -8,7 +8,7 @@ Project UAS mata kuliah **Pemrograman Web**, Prodi Informatika, Universitas Sula
 
 ## Alur halaman
 
-Halaman disusun seperti cerita, dengan pola *scroll-triggered storytelling* dari skill UI/UX Pro Max:
+Halaman disusun seperti cerita yang dibaca sambil menggulir:
 
 1. **Pembuka**: judul, foto destinasi unggulan yang bergeser (bisa dijeda), dan tombol "Mulai menjelajah"
 2. **Bab 1, Kenali Majene**: kisah Sandeq, Kerajaan Banggae, tradisi Mammunuq, dan nelayan Mandar
@@ -21,7 +21,7 @@ Setiap bab punya warna latar sendiri dan tautan ke bab berikutnya. Menu atas men
 
 ## Standar UI/UX yang diterapkan
 
-Hasil audit dengan aturan skill UI/UX Pro Max:
+Acuan yang kami pakai adalah pedoman aksesibilitas WCAG 2.2 tingkat AA:
 
 - Kontras teks minimal 4.5:1 dan garis kolom input minimal 3:1, di mode terang maupun gelap
 - Semua tombol dan tautan minimal 44 px agar mudah disentuh di HP
