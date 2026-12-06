@@ -685,14 +685,22 @@ function pasangEventTambahan() {
 }
 
 // ---------- Panduan berkunjung: tab rute ----------
-// Peta rute: tonjolkan jalur yang dipilih lalu gambar garisnya
+// Peta rute: ganti peta Google Maps sesuai tab yang dipilih
+const KET_PETA = {
+  darat: "Rute jalan darat dari Terminal Regional Daya, Makassar ke Majene menurut Google Maps.",
+  udara: "Google Maps tidak menggambar rute pesawat. Peta ini menunjukkan sambungan jalan darat dari Bandara Tampa Padang ke Majene.",
+};
 function tampilkanRutePeta(rute) {
   const peta = $("#petaRute");
-  if (!peta) return;
+  if (!peta || peta.dataset.rute === rute) return;
   peta.dataset.rute = rute;
-  peta.classList.remove("gambar");
-  void peta.getBoundingClientRect(); // mulai ulang animasi
-  peta.classList.add("gambar");
+  const frame = $("#petaFrame");
+  frame.src = peta.dataset[rute];
+  frame.title = rute === "udara"
+    ? "Peta Google Maps: rute jalan darat dari Bandara Tampa Padang, Mamuju ke Majene"
+    : "Peta Google Maps: rute jalan darat dari Terminal Regional Daya, Makassar ke Majene";
+  $("#petaKet").textContent = KET_PETA[rute];
+  $("#petaLink").href = peta.dataset["link" + rute[0].toUpperCase() + rute.slice(1)];
 }
 
 function pasangTabRute() {
@@ -716,17 +724,6 @@ function pasangTabRute() {
     tabs.at(j).focus();
     tabs.at(j).click();
   });
-  // Garis rute digambar saat peta pertama kali terlihat
-  const peta = $("#petaRute");
-  if (peta && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entri) => {
-      if (entri[0].isIntersecting) {
-        tampilkanRutePeta(peta.dataset.rute);
-        io.disconnect();
-      }
-    }, { threshold: 0.4 });
-    io.observe(peta);
-  }
 }
 
 // ---------- Mulai ----------

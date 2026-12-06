@@ -398,52 +398,22 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
 .tips li::marker { color: var(--aksen); }
 [data-theme="dark"] .rute li::before { background: #fff; color: var(--navy); }
 
-/* Peta rute Bab 4 */
-:root { --peta-laut: #e4eff9; --peta-darat: #f4efe4; --peta-pantai: #c9d8e6; }
-[data-theme="dark"] { --peta-laut: #0b1a31; --peta-darat: #16243f; --peta-pantai: #2a3d5f; }
-.rute-wrap { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 40px; align-items: start; }
+/* Peta rute Bab 4 (Google Maps) */
+.rute-wrap { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 40px; align-items: start; }
 .peta-rute { margin: 0; }
-.peta-rute svg { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); }
-.peta-rute .laut { fill: var(--peta-laut); }
-.peta-rute .darat { fill: var(--peta-darat); stroke: var(--peta-pantai); stroke-width: 2; stroke-linejoin: round; }
-.peta-rute text { font-family: var(--f-sans); font-size: 11px; fill: var(--ink); font-weight: 600; }
-.peta-rute .label-laut { fill: var(--ink-2); font-style: italic; font-weight: 500; letter-spacing: .12em; font-size: 10px; }
-.peta-rute .label-prov { fill: var(--ink-2); font-size: 9px; letter-spacing: .18em; font-weight: 700; opacity: .7; }
-.peta-rute .label-waktu { fill: var(--sabe); font-weight: 800; font-size: 12px; }
-.peta-rute .label-waktu.kecil { fill: var(--ink-2); font-weight: 600; font-size: 10px; }
-[data-theme="dark"] .peta-rute .label-waktu { fill: var(--aksen); }
-.peta-rute .garis { fill: none; stroke: var(--navy-2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.peta-rute .garis-udara { stroke: var(--sabe); stroke-width: 3; stroke-dasharray: .02 .015; }
-[data-theme="dark"] .peta-rute .garis-udara { stroke: var(--aksen); }
-.peta-rute .kota circle, .peta-rute .kota path { fill: var(--bg); stroke: var(--navy-2); stroke-width: 2.5; }
-.peta-rute .tujuan circle { fill: var(--sabe); stroke: none; opacity: .25; }
-.peta-rute .tujuan .inti { opacity: 1; fill: var(--sabe); }
-.peta-rute .tujuan text { font-size: 14px; font-weight: 800; font-family: var(--f-serif); }
-.peta-rute .jalur, .peta-rute .kota { transition: opacity var(--dur) ease; }
-#petaRute[data-rute="darat"] .jalur-udara,
-#petaRute[data-rute="darat"] .kota-udara:not(.kota-darat) { opacity: .18; }
-#petaRute[data-rute="udara"] .jalur-darat,
-#petaRute[data-rute="udara"] .kota-darat:not(.kota-udara) { opacity: .18; }
-.peta-rute .gambar .garis { animation: gambarJalur 1.4s var(--ease-keluar) both; }
-.peta-rute .gambar .garis-udara { animation-name: gambarUdara; }
-@keyframes gambarJalur { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
-@keyframes gambarUdara { from { opacity: 0; } to { opacity: 1; } }
-.peta-rute figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .85rem; color: var(--ink-2); align-items: center; }
-.leg { display: inline-flex; align-items: center; gap: 6px; }
-.leg i { display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--navy-2); border-radius: 2px; }
-.leg i.leg-udara { border-top: 3px dashed var(--sabe); }
-.leg-catatan { flex-basis: 100%; font-size: .8rem; line-height: 1.45; }
-.sumber-rute { color: var(--ink-2); font-size: .82rem; line-height: 1.5; margin: 28px 0 0; max-width: 90ch; }
+.peta-rute iframe { display: block; width: 100%; height: 520px; border: 1px solid var(--line); border-radius: var(--r); background: var(--soft); }
+.peta-rute figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: .85rem; line-height: 1.45; color: var(--ink-2); }
+.peta-link { color: var(--navy-2); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 3px; }
 .rute-wrap .rute { grid-auto-flow: row; gap: 0; }
 .rute-wrap .rute li { padding: 0 0 24px 40px; }
 .rute-wrap .rute li::after { top: 26px; bottom: 0; left: 12px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--navy-2) 0 6px, transparent 6px 12px); }
 .rute-wrap .rute span { max-width: 52ch; }
-@media (prefers-reduced-motion: reduce) { .peta-rute .gambar .garis { animation: none; } }
 @media (max-width: 1023px) {
   .rute-wrap { display: flex; flex-direction: column; gap: 0; min-width: 0; }
   .rute-isi { display: contents; }
   .rute-wrap .rute-tabs { order: 1; width: 100%; max-width: 100%; min-width: 0; }
-  .peta-rute { order: 2; max-width: 300px; margin: 0 auto 28px; width: 100%; }
+  .peta-rute { order: 2; width: 100%; margin: 0 0 28px; }
+  .peta-rute iframe { height: 380px; }
   .rute-wrap .rute-panel { order: 3; }
 }
 
