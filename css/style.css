@@ -432,7 +432,8 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
 .leg { display: inline-flex; align-items: center; gap: 6px; }
 .leg i { display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--navy-2); border-radius: 2px; }
 .leg i.leg-udara { border-top: 3px dashed var(--sabe); }
-.leg-catatan { flex-basis: 100%; font-size: .8rem; }
+.leg-catatan { flex-basis: 100%; font-size: .8rem; line-height: 1.45; }
+.sumber-rute { color: var(--ink-2); font-size: .82rem; line-height: 1.5; margin: 28px 0 0; max-width: 90ch; }
 .rute-wrap .rute { grid-auto-flow: row; gap: 0; }
 .rute-wrap .rute li { padding: 0 0 24px 40px; }
 .rute-wrap .rute li::after { top: 26px; bottom: 0; left: 12px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--navy-2) 0 6px, transparent 6px 12px); }
