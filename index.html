@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261206">
+  <link rel="stylesheet" href="css/style.css?v=20261206b">
 </head>
 <body>
   <a class="skip" href="#cerita">Lewati ke isi utama</a>
@@ -176,44 +176,27 @@
 
         <h3 class="sub-judul">Cara menuju Majene</h3>
         <div class="rute-wrap">
-          <figure class="peta-rute" id="petaRute" data-rute="darat"
-            data-darat="https://www.google.com/maps?saddr=Terminal+Regional+Daya%2C+Makassar&amp;daddr=Majene%2C+Sulawesi+Barat&amp;output=embed" data-udara="https://www.google.com/maps?saddr=Bandara+Tampa+Padang%2C+Mamuju&amp;daddr=Majene%2C+Sulawesi+Barat&amp;output=embed"
-            data-link-darat="https://www.google.com/maps/dir/?api=1&amp;origin=Terminal+Regional+Daya%2C+Makassar&amp;destination=Majene%2C+Sulawesi+Barat&amp;travelmode=driving" data-link-udara="https://www.google.com/maps/dir/?api=1&amp;origin=Bandara+Tampa+Padang%2C+Mamuju&amp;destination=Majene%2C+Sulawesi+Barat&amp;travelmode=driving">
-            <iframe id="petaFrame" src="https://www.google.com/maps?saddr=Terminal+Regional+Daya%2C+Makassar&amp;daddr=Majene%2C+Sulawesi+Barat&amp;output=embed" title="Peta Google Maps: rute jalan darat dari Terminal Regional Daya, Makassar ke Majene" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <figure class="peta-rute">
+            <iframe src="https://www.google.com/maps?saddr=Terminal+Regional+Daya%2C+Makassar&amp;daddr=Majene%2C+Sulawesi+Barat&amp;output=embed" title="Peta Google Maps: rute jalan darat dari Terminal Regional Daya, Makassar ke Majene" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <figcaption>
-              <span id="petaKet">Rute jalan darat dari Terminal Regional Daya, Makassar ke Majene menurut Google Maps.</span>
-              <a id="petaLink" class="peta-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Terminal+Regional+Daya%2C+Makassar&amp;destination=Majene%2C+Sulawesi+Barat&amp;travelmode=driving" target="_blank" rel="noopener">Buka rute ini di Google Maps</a>
+              <span>Rute jalan darat dari Terminal Regional Daya, Makassar ke Majene menurut Google Maps.</span>
+              <a class="peta-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Terminal+Regional+Daya%2C+Makassar&amp;destination=Majene%2C+Sulawesi+Barat&amp;travelmode=driving" target="_blank" rel="noopener">Buka rute ini di Google Maps</a>
             </figcaption>
           </figure>
 
           <div class="rute-isi">
-            <div class="rute-tabs" role="tablist" aria-label="Pilih rute perjalanan">
-              <button class="rute-tab" role="tab" id="tabDarat" aria-controls="ruteDarat" aria-selected="true">Jalur darat dari Makassar</button>
-              <button class="rute-tab" role="tab" id="tabUdara" aria-controls="ruteUdara" aria-selected="false" tabindex="-1">Lewat udara via Mamuju</button>
-            </div>
-
-            <div class="rute-panel" id="ruteDarat" role="tabpanel" aria-labelledby="tabDarat">
-              <ol class="rute">
-                <li><strong>Makassar</strong><span>Naik bus antarkota tujuan Majene dari Terminal Regional Daya</span></li>
-                <li><strong>Parepare</strong><span>Sekitar 3–4 jam dari Makassar lewat jalan Trans-Sulawesi</span></li>
-                <li><strong>Polewali Mandar</strong><span>Masuk Sulawesi Barat di pesisir Teluk Mandar. Dari Polewali ke Majene sekitar 55 km, kira-kira 1,5 jam</span></li>
-                <li><strong>Majene</strong><span>Total sekitar 7,5 jam perjalanan dari Makassar</span></li>
-              </ol>
-              <p class="catatan">Dari Majene, perusahaan bus biasanya berangkat pagi dan malam ke Makassar. Jadwal dan tarif bisa berubah, jadi cek dulu sebelum berangkat.</p>
-            </div>
-
-            <div class="rute-panel" id="ruteUdara" role="tabpanel" aria-labelledby="tabUdara" hidden>
-              <ol class="rute">
-                <li><strong>Bandara Sultan Hasanuddin, Makassar</strong><span>Ada penerbangan langsung ke Mamuju, lama terbangnya sekitar 1 jam 10 menit. Dari kota lain biasanya transit di Makassar</span></li>
-                <li><strong>Bandara Tampa Padang (MJU), Mamuju</strong><span>Berada di Kalukku, sekitar 30 km dari pusat kota Mamuju</span></li>
-                <li><strong>Majene</strong><span>Dari Mamuju lanjut jalan darat ke selatan sejauh sekitar 143 km, kira-kira 3–3,5 jam</span></li>
-              </ol>
-              <p class="catatan">Jadwal penerbangan Makassar–Mamuju bisa berubah. Cek di maskapai atau aplikasi pemesanan tiket.</p>
-            </div>
+            <h4 class="rute-judul">Jalur darat dari Makassar</h4>
+            <ol class="rute">
+              <li><strong>Makassar</strong><span>Naik bus antarkota tujuan Majene dari Terminal Regional Daya</span></li>
+              <li><strong>Parepare</strong><span>Sekitar 3–4 jam dari Makassar lewat jalan Trans-Sulawesi</span></li>
+              <li><strong>Polewali Mandar</strong><span>Masuk Sulawesi Barat di pesisir Teluk Mandar. Dari Polewali ke Majene sekitar 55 km, kira-kira 1,5 jam</span></li>
+              <li><strong>Majene</strong><span>Total sekitar 7,5 jam perjalanan dari Makassar</span></li>
+            </ol>
+            <p class="catatan">Dari Majene, perusahaan bus biasanya berangkat pagi dan malam ke Makassar. Jadwal dan tarif bisa berubah, jadi cek dulu sebelum berangkat.</p>
           </div>
         </div>
 
-        <p class="sumber-rute">Sumber jarak dan waktu tempuh: GoodNewsFromIndonesia (2022), Wikipedia (Majene; Bandara Tampa Padang), JawaPos (rute Makassar–Parepare), Logistics Cluster (jarak antarkota Sulawesi Barat), dan jadwal Wings Air di Traveloka. Angka bisa berbeda tergantung kendaraan dan kondisi jalan.</p>
+        <p class="sumber-rute">Sumber jarak dan waktu tempuh: GoodNewsFromIndonesia (2022), Wikipedia (Majene), JawaPos (rute Makassar–Parepare), dan Logistics Cluster (jarak antarkota Sulawesi Barat). Angka bisa berbeda tergantung kendaraan dan kondisi jalan.</p>
 
         <div class="panduan-grid">
           <article class="info-card">
@@ -325,7 +308,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20261206"></script>
-  <script src="js/app.js?v=20261206"></script>
+  <script src="js/data.js?v=20261206b"></script>
+  <script src="js/app.js?v=20261206b"></script>
 </body>
 </html>

@@ -282,24 +282,24 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
 .sort select { cursor: pointer; }
 
 /* Tab bergaris bawah: dipakai kategori, jenis kuliner, dan rute */
-.chips, .tabs, .rute-tabs {
+.chips, .tabs {
   display: flex; gap: 0 32px; overflow-x: auto; scrollbar-width: none;
   box-shadow: inset 0 -1px 0 var(--line);
 }
-.chips::-webkit-scrollbar, .tabs::-webkit-scrollbar, .rute-tabs::-webkit-scrollbar { display: none; }
-.chip, .tab, .rute-tab {
+.chips::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+.chip, .tab {
   position: relative; flex: none; white-space: nowrap; cursor: pointer; border: 0; border-radius: 0; background: none;
   font: 600 .95rem var(--f-sans); color: var(--ink-2); padding: 12px 2px 14px; min-height: 48px;
   transition: color var(--dur);
 }
-.chip::after, .tab::after, .rute-tab::after {
+.chip::after, .tab::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: var(--navy-2); transform: scaleX(0); transition: transform var(--dur) var(--ease-keluar);
 }
-.chip:hover, .tab:hover, .rute-tab:hover { color: var(--ink); }
+.chip:hover, .tab:hover { color: var(--ink); }
 .chip:hover::after, .tab:hover::after { transform: scaleX(.4); }
-.chip[aria-pressed="true"], .tab[aria-pressed="true"], .rute-tab[aria-selected="true"] { color: var(--navy-2); }
-.chip[aria-pressed="true"]::after, .tab[aria-pressed="true"]::after, .rute-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.chip[aria-pressed="true"], .tab[aria-pressed="true"] { color: var(--navy-2); }
+.chip[aria-pressed="true"]::after, .tab[aria-pressed="true"]::after { transform: scaleX(1); }
 .chip .n, .tab .n { font-size: .75rem; font-weight: 700; margin-left: 3px; vertical-align: super; opacity: .6; }
 .chip[aria-pressed="true"] .n, .tab[aria-pressed="true"] .n { opacity: .85; }
 .toolbar-end { display: flex; align-items: center; gap: 14px; }
@@ -376,7 +376,7 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
 .fakta-jarak strong { font-family: var(--f-serif); font-weight: 600; font-size: 1.9rem; color: var(--navy-2); }
 .fakta-jarak span { color: var(--ink-2); font-size: .93rem; }
 .sub-judul { font-size: 1.2rem; margin-bottom: 14px; }
-.rute-tabs { margin-bottom: 26px; }
+.rute-judul { font-size: 1.05rem; margin: 0 0 18px; color: var(--navy-2); }
 .rute { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); counter-reset: titik; }
 .rute li { position: relative; padding: 34px 18px 0 0; counter-increment: titik; display: flex; flex-direction: column; gap: 4px; }
 .rute li::before {
@@ -410,11 +410,8 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
 .rute-wrap .rute span { max-width: 52ch; }
 @media (max-width: 1023px) {
   .rute-wrap { display: flex; flex-direction: column; gap: 0; min-width: 0; }
-  .rute-isi { display: contents; }
-  .rute-wrap .rute-tabs { order: 1; width: 100%; max-width: 100%; min-width: 0; }
-  .peta-rute { order: 2; width: 100%; margin: 0 0 28px; }
+  .peta-rute { width: 100%; margin: 0 0 28px; }
   .peta-rute iframe { height: 380px; }
-  .rute-wrap .rute-panel { order: 3; }
 }
 
 /* ---------- Puncak: ajakan akhir ---------- */
@@ -552,7 +549,7 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
   .kisah-item:nth-child(even) .kisah-foto { order: 0; }
   .search-box, .search-box input { width: 100%; }
   .chips { margin: 0 -18px; padding: 0 18px; gap: 0 24px; }
-  .tabs, .rute-tabs { gap: 0 22px; }
+  .tabs { gap: 0 22px; }
   .toolbar-end { width: 100%; justify-content: space-between; }
   .kontak-form { grid-template-columns: 1fr; }
   .fakta-jarak { grid-template-columns: 1fr; }
