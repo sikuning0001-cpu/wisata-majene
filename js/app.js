@@ -685,6 +685,45 @@ function pasangEventTambahan() {
 }
 
 // ---------- Panduan berkunjung: tab rute ----------
+// Peta rute: ganti peta Google Maps sesuai tab yang dipilih
+const PETA = {
+  makassar: { ket: "Rute jalan darat dari Terminal Regional Daya, Makassar ke Majene menurut Google Maps.", judul: "Terminal Regional Daya, Makassar" },
+  mamuju: { ket: "Rute jalan darat dari Mamuju ke Majene menurut Google Maps.", judul: "Mamuju" },
+};
+function tampilkanRutePeta(rute) {
+  const peta = $("#petaRute");
+  if (!peta || peta.dataset.rute === rute) return;
+  peta.dataset.rute = rute;
+  const frame = $("#petaFrame");
+  frame.src = peta.dataset[rute];
+  frame.title = `Peta Google Maps: rute jalan darat dari ${PETA[rute].judul} ke Majene`;
+  $("#petaKet").textContent = PETA[rute].ket;
+  $("#petaLink").href = peta.dataset["link" + rute[0].toUpperCase() + rute.slice(1)];
+}
+
+function pasangTabRute() {
+  const tabs = $$(".rute-tab");
+  tabs.forEach((t) =>
+    t.addEventListener("click", () => {
+      tabs.forEach((x) => {
+        const aktif = x === t;
+        x.setAttribute("aria-selected", aktif);
+        x.tabIndex = aktif ? 0 : -1;
+        $("#" + x.getAttribute("aria-controls")).hidden = !aktif;
+      });
+      tampilkanRutePeta(t.getAttribute("aria-controls") === "ruteMamuju" ? "mamuju" : "makassar");
+    })
+  );
+  // Panah kiri/kanan berpindah tab (pola tab yang aksesibel)
+  $(".rute-tabs").addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    const i = tabs.indexOf(document.activeElement);
+    const j = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    tabs.at(j).focus();
+    tabs.at(j).click();
+  });
+}
+
 // ---------- Mulai ----------
 function init() {
   terapkanTema(simpan.ambil("tema", "light"));
@@ -697,6 +736,7 @@ function init() {
   renderCerita();
   pasangEventTambahan();
   pasangNavigasiBab();
+  pasangTabRute();
 }
 
 document.addEventListener("DOMContentLoaded", init);
