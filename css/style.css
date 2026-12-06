@@ -7,18 +7,30 @@
    Aksesibilitas mengacu pada WCAG 2.2 tingkat AA.
    ========================================================= */
 
+/* Variabel CSS untuk seluruh halaman. Ganti nilainya di sini, semua bagian yang memakainya ikut berubah */
 :root {
   /* Warna dasar */
+  /* Biru laut gelap: latar Bab 1, footer, tombol */
   --navy: #020b22;
+  /* Biru tua kedua: judul, garis tab aktif */
   --navy-2: #1d2b5a;
+  /* Warna teks utama */
   --ink: #212529;
+  /* Warna teks keterangan (abu-abu) */
   --ink-2: #5f6b7a;
+  /* Warna latar halaman */
   --bg: #ffffff;
+  /* Biru sangat muda untuk latar lembut */
   --soft: #eef5fc;
+  /* Latar kartu */
   --card: #ffffff;
+  /* Warna garis pembatas */
   --line: #e3e7ee;
+  /* Merah sa'be, warna kain sutra Mandar */
   --sabe: #b3263a;
+  /* Emas, warna benang sutra Mandar */
   --emas: #d9a441;
+  /* Oranye untuk label kategori di kartu */
   --oranye: #b5501a;
 
   /* Warna peran (semantik) */
@@ -28,14 +40,20 @@
   --teks-gelap: #c9d3e2;         /* teks isi di atas navy */
   --teks-gelap-2: #9fb0c7;       /* keterangan kecil di atas navy */
 
+  /* Huruf judul: Playfair Display (cadangan: Georgia) */
   --f-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  /* Huruf teks isi: Manrope (cadangan: Segoe UI) */
   --f-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
 
+  /* Ukuran sudut membulat kartu */
   --r: 14px;
+  /* Lebar maksimal isi halaman */
   --wrap: 1200px;
+  /* Tinggi navbar */
   --tinggi-nav: 70px;
 
   /* Skala lapisan */
+  /* Urutan lapisan (z-index): makin besar makin di depan */
   --z-totop: 30;
   --z-nav: 40;
   --z-modal: 100;
@@ -43,11 +61,15 @@
   --z-skip: 200;
 
   /* Gerak */
+  /* Lama animasi cepat */
   --dur-cepat: .15s;
+  /* Lama animasi biasa */
   --dur: .25s;
+  /* Kurva kecepatan animasi */
   --ease-keluar: cubic-bezier(.2, .8, .2, 1);
 }
 
+/* Mode gelap: aktif saat <html data-theme="dark">. Hanya nilai variabel yang diganti */
 [data-theme="dark"] {
   color-scheme: dark;
   --fokus: #d9a441;
@@ -62,180 +84,281 @@
   --bg-kuliner: #161a30;
 }
 
+/* Lebar elemen sudah termasuk padding dan border, supaya ukuran mudah dihitung */
 * { box-sizing: border-box; }
+/* Elemen dengan atribut hidden benar-benar disembunyikan */
 [hidden] { display: none !important; }
+/* Gulir halus saat klik menu; scroll-padding agar judul bab tidak tertutup navbar */
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--tinggi-nav) + 6px); }
+/* Jika pengguna memilih mengurangi gerakan di perangkatnya, matikan semua animasi */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Pengaturan dasar halaman: huruf, ukuran 16px, jarak baris, warna teks dan latar */
 body {
   margin: 0; font-family: var(--f-sans); font-size: 16px; line-height: 1.6;
   color: var(--ink); background: var(--bg); transition: background var(--dur), color var(--dur);
 }
+/* Gambar tidak pernah lebih lebar dari wadahnya */
 img, svg { display: block; max-width: 100%; }
+/* Tautan memakai warna teks di sekitarnya */
 a { color: inherit; }
+/* Judul tanpa jarak bawaan; text-wrap: balance membuat baris judul seimbang */
 h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+/* Ukuran dan ketebalan judul h3 */
 h3 { font-size: 1.15rem; font-weight: 700; }
+/* Tombol memakai huruf yang sama dengan halaman */
 button { font-family: inherit; }
 
+/* Pembungkus isi: lebar maksimal 1200px dan berada di tengah */
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+/* Teks yang disembunyikan dari layar tetapi tetap dibacakan pembaca layar */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Tautan 'Lewati ke isi utama', tersembunyi di luar layar... */
 .skip { position: absolute; left: -999px; top: 8px; z-index: var(--z-skip); background: var(--emas); color: #000; padding: 12px 16px; border-radius: 6px; font-weight: 700; }
+/* ...dan muncul saat difokus dengan tombol Tab */
 .skip:focus { left: 12px; }
+/* Garis fokus tebal saat elemen dipilih dengan keyboard */
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
 /* Di permukaan gelap garis fokus memakai emas, di merah sa'be memakai putih, agar kontras minimal 3:1 */
+/* Garis fokus emas di latar gelap */
 .hero, .bab-gelap, .footer, .nav.di-atas, .toast { --fokus: #d9a441; }
+/* Garis fokus putih di latar merah */
 .puncak { --fokus: #ffffff; }
+/* Menghilangkan jeda ketuk dan kilatan biru saat disentuh di HP */
 button, a, input, select, textarea, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(29, 43, 90, .12); }
+/* Angka dengan lebar sama supaya tidak bergeser saat berubah */
 .chip .n, .tab .n, .result-info, .fakta-jarak strong { font-variant-numeric: tabular-nums; }
+/* Kata yang sangat panjang boleh dipotong agar tidak keluar kotak */
 .reviews p, .card-desc, .kisah-teks p { overflow-wrap: anywhere; }
+/* Di komputer (mouse), matikan efek pantul saat gulir mentok */
 @media (pointer: fine) { html { overscroll-behavior-y: none; } }
 
 /* ---------- Tombol ---------- */
+/* Tombol utama: latar navy, tulisan putih, tinggi minimal 48px agar mudah ditekan */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
   font: 700 .95rem var(--f-sans); cursor: pointer; border: 0; text-decoration: none;
   background: var(--navy); color: #fff; padding: 12px 26px; border-radius: 8px;
 }
+/* Warna tombol saat kursor di atasnya */
 .btn:hover { background: var(--navy-2); }
+/* Di mode gelap tombol utama menjadi putih */
 [data-theme="dark"] .btn { background: #fff; color: var(--navy); }
+/* Warna hover tombol di mode gelap */
 [data-theme="dark"] .btn:hover { background: #dfe6f2; }
+/* Varian tombol putih (dipakai di latar gelap) */
 .btn.btn-terang, [data-theme="dark"] .btn.btn-terang { background: #fff; color: var(--navy); }
+/* Hover tombol putih */
 .btn.btn-terang:hover { background: #e8edf5; }
+/* Tombol bergaris tepi tanpa latar, tinggi minimal 44px */
 .btn-outline {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; text-decoration: none; cursor: pointer;
   font: 700 .92rem var(--f-sans); padding: 10px 22px; border-radius: 8px;
   border: 1.5px solid var(--navy-2); background: transparent; color: var(--navy-2);
 }
+/* Saat hover, latar terisi biru */
 .btn-outline:hover { background: var(--navy-2); color: #fff; }
+/* Warna tulisan hover di mode gelap */
 [data-theme="dark"] .btn-outline:hover { color: var(--navy); }
+/* Tombol garis putih untuk latar gelap (dipakai di kisah budaya) */
 .btn-outline.light { border-color: rgba(255,255,255,.85); color: #fff; }
+/* Hover tombol garis putih */
 .btn-outline.light:hover { background: #fff; color: var(--navy); }
+/* Tombol bulat 44x44px (panah slider) */
 .round {
   width: 44px; height: 44px; flex: none; border-radius: 50%; cursor: pointer; padding: 0;
   display: grid; place-items: center; border: 0; background: rgba(255,255,255,.88); color: var(--navy);
 }
+/* Ukuran ikon di tombol bulat */
 .round svg { width: 20px; height: 20px; max-width: none; }
+/* Hover tombol bulat */
 .round:hover { background: #fff; }
+/* Tombol bulat yang tidak aktif dibuat pudar */
 .round:disabled { opacity: .4; cursor: default; }
 
 /* Umpan balik saat ditekan: skala kecil, kembali saat dilepas */
+/* Transisi halus warna dan ukuran untuk semua tombol */
 .btn, .btn-outline, .round, .icon-btn, .icon-plain, .to-top, .modal-close {
   transition: background-color var(--dur-cepat), color var(--dur-cepat), transform var(--dur-cepat) var(--ease-keluar);
 }
+/* Tombol sedikit mengecil saat ditekan sebagai umpan balik */
 .btn:active, .btn-outline:active, .round:active, .icon-btn:active, .icon-plain:active, .to-top:active, .modal-close:active { transform: scale(.96); }
 
 /* ---------- Navbar ---------- */
+/* Navbar menempel di atas layar (position: fixed) */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-nav);
   background: var(--bg); border-bottom: 1px solid var(--line);
   transition: background var(--dur), border-color var(--dur), color var(--dur);
 }
+/* Navbar transparan saat berada di atas foto pembuka (kelas di-atas diatur JavaScript) */
 .nav.di-atas { background: linear-gradient(180deg, rgba(2,11,34,.6), transparent); border-color: transparent; color: #fff; }
+/* Isi navbar disusun mendatar dengan flexbox */
 .nav-inner {
   max-width: 1320px; margin: 0 auto; height: var(--tinggi-nav); display: flex; align-items: center; gap: 24px;
   padding: 0 max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left));
 }
+/* Tulisan 'Wisata Majene' di kiri navbar */
 .brand { font-family: var(--f-serif); font-size: 1.45rem; font-weight: 500; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+/* Menu bab disusun mendatar di tengah */
 .nav-menu { display: flex; align-items: center; gap: 2px; margin: 0 auto; }
+/* Setiap tautan menu, tinggi minimal 44px */
 .nav-menu a {
   position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
   text-decoration: none; font-size: .93rem; font-weight: 500; border-radius: 6px; white-space: nowrap;
 }
+/* Garis merah di bawah menu, awalnya disembunyikan (scaleX 0) */
 .nav-menu a::after {
   content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px;
   background: var(--aksen); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-keluar);
 }
+/* Latar samar saat hover */
 .nav-menu a:hover { background: rgba(127,127,127,.14); }
+/* Menu bab yang sedang dibaca dicetak tebal... */
 .nav-menu a[aria-current="true"] { font-weight: 700; }
+/* ...dan garis merahnya ditampilkan penuh */
 .nav-menu a[aria-current="true"]::after { transform: scaleX(1); }
+/* Kelompok tombol di kanan navbar */
 .nav-tools { display: flex; align-items: center; gap: 4px; }
+/* Tombol ikon tanpa latar (cari dan tema), 44x44px */
 .icon-plain { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+/* Hover tombol ikon */
 .icon-plain:hover { background: rgba(127,127,127,.14); }
+/* Ukuran ikon */
 .icon-plain svg { width: 20px; height: 20px; max-width: none; }
+/* Logo layar sandeq di kanan navbar */
 .brand-mark { display: flex; align-items: center; gap: 6px; margin-left: 8px; font-family: var(--f-serif); font-size: .75rem; line-height: 1.05; font-style: italic; }
+/* Ukuran logo */
 .brand-mark svg { width: 30px; height: 30px; }
+/* Logo versi besar (footer) */
 .brand-mark.big svg { width: 54px; height: 54px; }
+/* Teks logo versi besar */
 .brand-mark.big { font-size: 1rem; }
+/* Tombol tiga garis untuk HP, disembunyikan di layar lebar */
 .nav-toggle { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; padding: 0 10px; color: inherit; }
+/* Satu garis pada tombol tiga garis */
 .nav-toggle .bar { display: block; width: 24px; height: 2px; background: currentColor; margin: 5px 0; transition: transform var(--dur), opacity var(--dur); }
+/* Saat menu terbuka, tiga garis berubah menjadi tanda silang */
 .nav-toggle[aria-expanded="true"] .bar:nth-child(2) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .bar:nth-child(3) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] .bar:nth-child(4) { transform: translateY(-7px) rotate(-45deg); }
 /* Penanda progres membaca */
+/* Wadah garis progres membaca di bawah navbar */
 .nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; }
+/* Garis merah progres; panjangnya diatur JavaScript dengan scaleX */
 .nav-progress i { display: block; height: 100%; background: var(--aksen); transform-origin: 0 50%; transform: scaleX(0); }
+/* Garis progres disembunyikan di atas foto pembuka */
 .nav.di-atas .nav-progress { opacity: 0; }
 
 /* ---------- Pembuka: foto penuh + judul + deretan nama ---------- */
+/* Bagian pembuka setinggi layar */
 .hero {
   position: relative; min-height: max(640px, 100vh); min-height: max(640px, 100svh);
   display: flex; flex-direction: column; background: var(--navy); color: #fff; overflow: hidden; isolation: isolate;
 }
+/* Wadah foto slider di belakang isi */
 .hero-slides { position: absolute; inset: 0; z-index: -2; }
+/* Satu foto slider; awalnya tidak terlihat (opacity 0) */
 .hero-slide {
   position: absolute; inset: 0; background-size: cover; background-position: center;
   opacity: 0; transform: scale(1.06); transition: opacity 1.4s ease, transform 8s ease-out;
 }
+/* Foto yang aktif terlihat, dengan efek memudar dan sedikit membesar */
 .hero-slide.aktif { opacity: 1; transform: scale(1); }
+/* Lapisan gelap di atas foto agar tulisan putih terbaca */
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(0deg, rgba(2,11,34,.9) 0%, rgba(2,11,34,.45) 42%, rgba(2,11,34,.3) 100%),
     linear-gradient(90deg, rgba(2,11,34,.55) 0%, rgba(2,11,34,0) 62%);
 }
+/* Susunan isi pembuka: judul di bawah, deretan nama paling bawah */
 .hero-isi {
   flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 44px;
   padding: calc(var(--tinggi-nav) + 40px) 0 max(32px, env(safe-area-inset-bottom));
 }
+/* Pembungkus judul pembuka */
 .hero-intro { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+/* Tulisan kecil 'Kabupaten Majene, Sulawesi Barat' */
 .hero-lokasi { margin: 0 0 12px; font-weight: 600; font-size: .95rem; color: rgba(255,255,255,.92); }
+/* Judul besar; clamp membuat ukurannya menyesuaikan lebar layar */
 .hero h1 {
   font-family: var(--f-serif); font-weight: 500; font-size: clamp(2.6rem, 6.2vw, 4.8rem); line-height: 1.05;
   max-width: 12ch; margin-bottom: 18px; text-shadow: 0 2px 24px rgba(2,11,34,.45);
 }
+/* Kalimat pembuka di bawah judul */
 .hero-lead { margin: 0 0 28px; max-width: 46ch; font-size: 1.1rem; color: rgba(255,255,255,.92); }
+/* Bagian bawah pembuka: deretan nama dan tombol */
 .hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 24px; }
+/* Baris berisi panah kiri, deretan nama, dan panah kanan */
 .ticker { display: flex; align-items: center; gap: 18px; width: min(1040px, 100%); }
+/* Tombol 'Tentang ...' dan tombol jeda */
 .hero-actions { display: flex; align-items: center; gap: 12px; }
+/* Tombol jeda transparan */
 .round.kecil { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.6); }
+/* Hover tombol jeda */
 .round.kecil:hover { background: rgba(255,255,255,.3); }
+/* Ukuran ikon jeda */
 .round.kecil svg { width: 16px; height: 16px; }
+/* Saat berjalan tampil ikon jeda... */
 .round.kecil .ic-play, .round.kecil[aria-pressed="true"] .ic-pause { display: none; }
+/* ...saat dijeda tampil ikon putar */
 .round.kecil[aria-pressed="true"] .ic-play { display: block; }
+/* Bagian tengah deretan nama */
 .ticker-body { flex: 1; min-width: 0; }
+/* Garis tipis di atas deretan nama */
 .ticker-line { position: relative; height: 1px; background: rgba(255,255,255,.55); margin-bottom: 8px; }
+/* Segitiga penunjuk nama yang aktif */
 .ticker-pointer { position: absolute; left: 50%; top: 0; transform: translateX(-50%); border: 8px solid transparent; border-top-color: #fff; }
+/* Lima tempat nama dalam grid 5 kolom */
 .ticker-names { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; }
+/* Satu nama tempat (bisa diklik) */
 .ticker-name {
   border: 0; background: none; color: rgba(255,255,255,.8); cursor: pointer; min-height: 44px;
   font: 500 .88rem/1.25 var(--f-sans); padding: 8px 6px; text-shadow: 0 1px 8px rgba(2,11,34,.6); transition: color var(--dur);
 }
+/* Hover nama */
 .ticker-name:hover { color: #fff; }
+/* Nama tempat yang sedang tampil: besar dan tebal */
 .ticker-name.aktif { color: #fff; font-size: 1.35rem; font-weight: 800; }
+/* Tempat nama kosong disembunyikan tanpa menggeser yang lain */
 .ticker-name .kosong { visibility: hidden; }
 
 /* ---------- Bab: kerangka umum ---------- */
+/* Jarak atas-bawah bagian umum */
 .section { padding: 96px 0; }
+/* Jarak atas-bawah setiap bab */
 .bab { padding: 104px 0; }
+/* Tanpa garis fokus saat bab menjadi tujuan tautan */
 .bab:focus { outline: none; }
+/* Kepala bab: lebar maksimal dan jarak ke isi */
 .bab-kepala { max-width: 680px; margin-bottom: 44px; }
+/* Tulisan 'Bab 1', 'Bab 2', berwarna merah */
 .bab-no { margin: 0 0 10px; font-weight: 700; font-size: .95rem; color: var(--aksen); }
+/* Judul bab, huruf serif besar */
 .bab-kepala h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 3.5rem); color: var(--navy-2); margin-bottom: 16px; }
+/* Kalimat pengantar bab */
 .bab-lead { margin: 0; font-size: 1.08rem; color: var(--ink-2); max-width: 58ch; }
+/* Gaya judul serif untuk bagian lain */
 .judul-serif { font-family: var(--f-serif); font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); color: var(--navy-2); }
+/* Teks keterangan abu-abu */
 .hint-dark { color: var(--ink-2); margin: 10px 0 0; max-width: 46ch; }
 
 /* Ajakan kecil di akhir tiap bab */
+/* Tautan 'Lanjut ke Bab ...' di akhir bab */
 .lanjut {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 56px; min-height: 44px; padding: 6px 0;
   font-weight: 700; text-decoration: none; color: var(--navy-2); border-bottom: 2px solid currentColor;
 }
+/* Ikon panah tautan lanjut */
 .lanjut svg { width: 20px; height: 20px; flex: none; transition: transform var(--dur) var(--ease-keluar); }
+/* Panah bergerak turun saat hover */
 .lanjut:hover svg { transform: translateY(3px); }
 
 /* Warna per bab: navy, terang, merah muda sa'be, biru muda, lalu merah sa'be di puncak */
+/* Latar Bab 1: navy dengan motif kotak emas samar seperti tenun sutra */
 .bab-gelap {
   color: #fff;
   background:
@@ -243,112 +366,181 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
     repeating-linear-gradient(0deg, transparent 0 46px, rgba(217,164,65,.06) 46px 48px, transparent 48px 96px),
     var(--navy);
 }
+/* Tulisan 'Bab 1' berwarna emas di latar gelap */
 .bab-gelap .bab-no { color: var(--emas); }
+/* Judul dan tautan putih di latar gelap */
 .bab-gelap .bab-kepala h2, .bab-gelap .lanjut { color: #fff; }
+/* Pengantar abu muda di latar gelap */
 .bab-gelap .bab-lead { color: var(--teks-gelap); }
+/* Latar Bab 2: gradasi biru muda ke putih */
 .bab-destinasi { background: linear-gradient(180deg, var(--soft) 0%, var(--bg) 55%); }
+/* Latar Bab 3: merah muda */
 .bab-kuliner { background: var(--bg-kuliner); }
+/* Latar Bab 4: biru muda */
 .bab-panduan { background: var(--soft); }
 
 /* ---------- Bab 1: kisah bergantian foto dan teks ---------- */
+/* Daftar kisah budaya tanpa nomor, jarak antar kisah 88px */
 .kisah { list-style: none; margin: 0; padding: 0; display: grid; gap: 88px; }
+/* Satu kisah: grid dua kolom, foto 7 bagian dan teks 5 bagian */
 .kisah-item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+/* Kisah urutan genap: foto pindah ke kanan (selang-seling) */
 .kisah-item:nth-child(even) .kisah-foto { order: 2; }
+/* Pembungkus foto kisah */
 .kisah-foto { margin: 0; }
+/* Bingkai foto rasio 4:3 dengan motif garis sebagai latar cadangan */
 .bingkai {
   position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden;
   background:
     repeating-linear-gradient(90deg, transparent 0 18px, rgba(217,164,65,.5) 18px 21px, transparent 21px 30px, rgba(2,11,34,.4) 30px 32px, transparent 32px 48px),
     var(--navy-2);
 }
+/* Foto memenuhi bingkai tanpa gepeng (object-fit: cover) */
 .bingkai img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Keterangan sumber foto */
 .kisah-foto figcaption { margin-top: 10px; font-size: .78rem; line-height: 1.4; color: var(--teks-gelap-2); }
+/* Label kecil emas di atas judul kisah */
 .kisah-label { margin: 0 0 10px; color: var(--emas); font-weight: 700; font-size: .92rem; }
+/* Judul kisah */
 .kisah-teks h3 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin-bottom: 16px; }
+/* Isi kisah */
 .kisah-teks p:not(.kisah-label) { margin: 0 0 24px; color: var(--teks-gelap); font-size: 1.02rem; line-height: 1.75; max-width: 46ch; }
 
 /* ---------- Bab 2: destinasi ---------- */
+/* Baris filter Bab 2 */
 .toolbar { display: flex; flex-direction: column; gap: 22px; padding-bottom: 6px; }
+/* Kotak cari di kiri, centang dan urutan di kanan */
 .toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+/* Pembungkus kotak cari */
 .search-box { position: relative; }
+/* Ikon kaca pembesar di dalam kotak cari */
 .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; color: var(--ink-2); }
+/* Kotak cari lebar 340px dengan sudut bulat penuh */
 .search-box input { width: 340px; padding-left: 42px !important; border-radius: 999px !important; }
+/* Gaya semua kolom isian: tinggi minimal 44px, garis abu, sudut membulat */
 .search-box input, .sort select, .field input, .field textarea {
   color-scheme: inherit; min-height: 44px;
   font: inherit; color: var(--ink); background: var(--card);
   border: 1px solid #7d8798; border-radius: 8px; padding: 10px 14px;
 }
+/* Warna garis kolom di mode gelap */
 [data-theme="dark"] :is(.search-box input, .sort select, .field input, .field textarea) { border-color: #6a7ea6; }
+/* Kursor tangan pada pilihan urutan */
 .sort select { cursor: pointer; }
 
 /* Tab bergaris bawah: dipakai kategori, jenis kuliner, dan rute */
+/* Deretan tab (kategori, kuliner, rute): mendatar, bisa digeser ke samping di HP */
 .chips, .tabs, .rute-tabs {
   display: flex; gap: 0 32px; overflow-x: auto; scrollbar-width: none;
   box-shadow: inset 0 -1px 0 var(--line);
 }
+/* Sembunyikan scrollbar deretan tab */
 .chips::-webkit-scrollbar, .tabs::-webkit-scrollbar, .rute-tabs::-webkit-scrollbar { display: none; }
+/* Satu tab: tulisan abu, tinggi minimal 48px */
 .chip, .tab, .rute-tab {
   position: relative; flex: none; white-space: nowrap; cursor: pointer; border: 0; border-radius: 0; background: none;
   font: 600 .95rem var(--f-sans); color: var(--ink-2); padding: 12px 2px 14px; min-height: 48px;
   transition: color var(--dur);
 }
+/* Garis bawah tab, awalnya disembunyikan */
 .chip::after, .tab::after, .rute-tab::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: var(--navy-2); transform: scaleX(0); transition: transform var(--dur) var(--ease-keluar);
 }
+/* Tulisan lebih gelap saat hover */
 .chip:hover, .tab:hover, .rute-tab:hover { color: var(--ink); }
+/* Garis bawah muncul sebagian saat hover */
 .chip:hover::after, .tab:hover::after { transform: scaleX(.4); }
+/* Tab yang dipilih berwarna biru tua */
 .chip[aria-pressed="true"], .tab[aria-pressed="true"], .rute-tab[aria-selected="true"] { color: var(--navy-2); }
+/* Garis bawah tab yang dipilih tampil penuh */
 .chip[aria-pressed="true"]::after, .tab[aria-pressed="true"]::after, .rute-tab[aria-selected="true"]::after { transform: scaleX(1); }
+/* Angka kecil jumlah di samping nama tab */
 .chip .n, .tab .n { font-size: .75rem; font-weight: 700; margin-left: 3px; vertical-align: super; opacity: .6; }
+/* Angka di tab aktif sedikit pudar */
 .chip[aria-pressed="true"] .n, .tab[aria-pressed="true"] .n { opacity: .85; }
+/* Kelompok centang favorit dan pilihan urutan */
 .toolbar-end { display: flex; align-items: center; gap: 14px; }
+/* Label 'Hanya favorit' */
 .fav-only { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .92rem; cursor: pointer; }
+/* Kotak centang merah 20x20px */
 .fav-only input { accent-color: var(--sabe); width: 20px; height: 20px; cursor: pointer; }
+/* Tulisan 'Menampilkan X dari Y tempat' */
 .result-info { color: var(--ink-2); margin: 20px 0; font-size: .92rem; }
 
 /* Kartu destinasi: foto penuh dengan teks di atasnya */
+/* Grid kartu 3 kolom; dense mengisi celah agar tidak ada lubang */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 22px; }
+/* Kartu: foto penuh dengan teks putih di atasnya */
 .card {
   position: relative; min-height: 420px; border-radius: var(--r); overflow: hidden;
   color: #fff; background: var(--navy); display: flex; flex-direction: column; justify-content: flex-end;
 }
+/* Kartu unggulan selebar 2 kolom */
 .card.unggulan { grid-column: span 2; }
+/* Wadah gambar memenuhi kartu */
 .card-art { position: absolute; inset: 0; }
+/* Ilustrasi dan foto memenuhi kartu */
 .card-art .ilus, .card-art img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .5s var(--ease-keluar); }
+/* Foto sedikit membesar saat kursor di atas kartu */
 .card:hover .card-art img { transform: scale(1.04); }
+/* Gradasi gelap di bawah kartu agar teks putih terbaca */
 .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2,11,34,.92) 0%, rgba(2,11,34,.4) 48%, rgba(2,11,34,0) 72%); pointer-events: none; }
+/* Label kategori oranye di pojok kiri atas */
 .card .tag {
   position: absolute; left: 16px; top: 16px; z-index: 2;
   background: var(--oranye); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 4px;
 }
+/* Bagian teks kartu */
 .card-body { position: relative; z-index: 1; padding: 22px; }
+/* Nama tempat di kartu */
 .card-body h3 { font-size: 1.3rem; margin-bottom: 4px; }
+/* Tombol nama tempat tanpa gaya tombol bawaan */
 .card-body h3 button { all: unset; cursor: pointer; }
+/* Garis fokus emas pada nama tempat */
 .card-body h3 button:focus-visible { outline: 3px solid #d9a441; outline-offset: 3px; border-radius: 4px; }
+/* Area klik nama tempat diperluas ke seluruh kartu */
 .card-body h3 button::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* Baris lokasi dengan ikon pin */
 .card-loc { display: flex; align-items: center; gap: 6px; font-size: .86rem; opacity: .9; margin: 0 0 8px; }
+/* Ukuran ikon pin */
 .card-loc svg { width: 14px; flex: none; }
+/* Ringkasan kartu, dipotong maksimal beberapa baris */
 .card-desc { margin: 0 0 14px; font-size: .93rem; opacity: .92; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Ringkasan kartu unggulan lebih lebar */
 .card.unggulan .card-desc { max-width: 60ch; }
+/* Bagian bawah kartu berisi rating */
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+/* Bintang rating berwarna emas */
 .stars { color: var(--emas); letter-spacing: 1px; font-size: .9rem; }
+/* Angka rating di samping bintang */
 .stars small { color: rgba(255,255,255,.85); letter-spacing: 0; margin-left: 4px; }
+/* Wadah tombol hati di pojok kanan atas kartu */
 .icon-btns { position: absolute; right: 14px; top: 14px; z-index: 3; display: flex; gap: 8px; }
+/* Tombol hati bulat putih 44x44px */
 .icon-btn {
   display: flex; align-items: center; justify-content: center; padding: 0; width: 44px; height: 44px; cursor: pointer; border-radius: 50%;
   border: 0; background: rgba(255,255,255,.92); color: var(--navy);
 }
+/* Ukuran ikon hati */
 .icon-btn svg { width: 19px; height: 19px; max-width: none; }
+/* Hover tombol hati */
 .icon-btn:hover { background: #fff; }
+/* Tombol hati merah saat tempat sudah favorit */
 .icon-btn.on.fav { background: var(--sabe); color: #fff; }
+/* Kotak pesan 'Tidak ada tempat yang cocok' */
 .empty { grid-column: 1 / -1; text-align: center; padding: 50px 20px; border: 1px dashed var(--line); border-radius: var(--r); }
+/* Teks pesan kosong */
 .empty p { margin: 0 0 14px; }
 
 /* ---------- Bab 3: kuliner ---------- */
+/* Jarak tab kuliner ke kartu */
 .bab-kuliner .tabs { margin-bottom: 32px; }
+/* Grid kartu kuliner 3 kolom */
 .kuliner-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Kartu kuliner */
 .k-card { height: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+/* Bagian foto kartu kuliner, motif tenun merah sebagai latar cadangan */
 .k-top {
   position: relative; overflow: hidden; aspect-ratio: 16 / 10; display: grid; place-items: center; color: #fff;
   background:
@@ -356,58 +548,103 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
     repeating-linear-gradient(0deg, transparent 0 8px, rgba(217,164,65,.7) 8px 10px, transparent 10px 22px),
     var(--sabe);
 }
+/* Huruf awal nama kuliner (tampil jika foto gagal) */
 .k-top span { font-family: var(--f-serif); font-size: 2.6rem; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+/* Foto kuliner memenuhi bagian atas */
 .k-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Bagian teks kartu kuliner */
 .k-body { padding: 20px 20px 18px; flex: 1; display: flex; flex-direction: column; }
+/* Nama kuliner */
 .k-body h3 { font-size: 1.3rem; margin: 0; line-height: 1.25; }
+/* Nama lokal miring di samping nama */
 .k-lokal { font: italic 400 .92rem var(--f-sans); color: var(--ink-2); }
+/* Keterangan kuliner */
 .k-body .ket { color: var(--ink); font-size: .95rem; line-height: 1.65; margin: 8px 0 16px; }
+/* Daftar info (bahan, disantap) */
 .k-info { margin: 0 0 16px; display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+/* Satu baris info: label di kiri, isi di kanan */
 .k-info div { display: grid; grid-template-columns: 4.8rem 1fr; gap: 8px; font-size: .88rem; line-height: 1.5; }
+/* Label info merah tebal */
 .k-info dt { font-weight: 700; color: var(--aksen); }
+/* Isi info */
 .k-info dd { margin: 0; color: var(--ink-2); }
+/* Sumber foto kuliner, menempel di bawah kartu */
 .k-kredit { margin: auto 0 0; font-size: .76rem; line-height: 1.4; color: var(--ink-2); }
+/* Catatan sumber di bawah daftar kuliner */
 .kuliner-sumber { margin: 24px 0 0; font-size: .85rem; color: var(--ink-2); max-width: 70ch; }
 
 /* ---------- Bab 4: panduan ---------- */
+/* Tiga kotak fakta jarak dalam 3 kolom */
 .fakta-jarak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+/* Satu kotak fakta */
 .fakta-jarak div { padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+/* Garis pemisah di antara kotak fakta */
 .fakta-jarak div + div { border-left: 1px solid var(--line); }
+/* Angka besar (143 km, 378 km) */
 .fakta-jarak strong { font-family: var(--f-serif); font-weight: 600; font-size: 1.9rem; color: var(--navy-2); }
+/* Keterangan di bawah angka */
 .fakta-jarak span { color: var(--ink-2); font-size: .93rem; }
+/* Judul kecil 'Cara menuju Majene' */
 .sub-judul { font-size: 1.2rem; margin-bottom: 14px; }
+/* Jarak tab rute ke langkah */
 .rute-tabs { margin-bottom: 26px; }
+/* Daftar langkah rute bernomor (memakai counter CSS) */
 .rute { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); counter-reset: titik; }
+/* Satu langkah rute; counter-increment menaikkan nomor */
 .rute li { position: relative; padding: 34px 18px 0 0; counter-increment: titik; display: flex; flex-direction: column; gap: 4px; }
+/* Bulatan nomor langkah (1, 2, 3, 4) dibuat dari counter CSS */
 .rute li::before {
   content: counter(titik); position: absolute; top: 0; left: 0; z-index: 1;
   width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
   background: var(--navy); color: #fff; font-size: .8rem; font-weight: 800;
 }
+/* Bulatan nomor terakhir (tujuan) berwarna merah */
 .rute li:last-child::before { background: var(--sabe); }
+/* Garis penghubung antar langkah */
 .rute li::after { content: ""; position: absolute; top: 12px; left: 26px; right: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--navy-2) 0 6px, transparent 6px 12px); opacity: .5; }
+/* Langkah terakhir tanpa garis lanjutan */
 .rute li:last-child::after { display: none; }
+/* Nama tempat di langkah rute */
 .rute strong { font-size: 1rem; }
+/* Keterangan langkah rute */
 .rute span { color: var(--ink-2); font-size: .92rem; max-width: 28ch; }
+/* Catatan kecil di bawah rute */
 .catatan { color: var(--ink-2); font-size: .9rem; margin: 22px 0 0; max-width: 68ch; }
+/* Dua kartu info (waktu terbaik, tips) berdampingan */
 .panduan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+/* Kartu info */
 .info-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 28px; }
+/* Judul kartu info */
 .info-card h3 { font-family: var(--f-serif); font-weight: 500; font-size: 1.5rem; color: var(--navy-2); margin-bottom: 12px; }
+/* Paragraf kartu info */
 .info-card p { margin: 0 0 12px; max-width: 68ch; }
+/* Daftar tips */
 .tips { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+/* Titik daftar tips berwarna merah */
 .tips li::marker { color: var(--aksen); }
+/* Bulatan nomor rute putih di mode gelap */
 [data-theme="dark"] .rute li::before { background: #fff; color: var(--navy); }
 
 /* Peta rute Bab 4 (Google Maps) */
+/* Peta Google Maps di kiri, langkah rute di kanan */
 .rute-wrap { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 40px; align-items: start; }
+/* Pembungkus peta */
 .peta-rute { margin: 0; }
+/* Peta Google Maps setinggi 520px */
 .peta-rute iframe { display: block; width: 100%; height: 520px; border: 1px solid var(--line); border-radius: var(--r); background: var(--soft); }
+/* Keterangan dan tautan di bawah peta */
 .peta-rute figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: .85rem; line-height: 1.45; color: var(--ink-2); }
+/* Tautan 'Buka rute ini di Google Maps' */
 .peta-link { color: var(--navy-2); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 3px; }
+/* Di samping peta, langkah rute disusun ke bawah */
 .rute-wrap .rute { grid-auto-flow: row; gap: 0; }
+/* Jarak langkah rute ke bawah */
 .rute-wrap .rute li { padding: 0 0 24px 40px; }
+/* Garis penghubung langkah menjadi tegak */
 .rute-wrap .rute li::after { top: 26px; bottom: 0; left: 12px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--navy-2) 0 6px, transparent 6px 12px); }
+/* Keterangan langkah boleh lebih lebar */
 .rute-wrap .rute span { max-width: 52ch; }
+/* Tablet dan HP: tab di atas, peta di tengah, langkah di bawah */
 @media (max-width: 1023px) {
   .rute-wrap { display: flex; flex-direction: column; gap: 0; min-width: 0; }
   .rute-isi { display: contents; }
@@ -418,6 +655,7 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
 }
 
 /* ---------- Puncak: ajakan akhir ---------- */
+/* Bagian ajakan akhir: latar merah sa'be bermotif tenun */
 .puncak {
   color: #fff; padding: 104px 0; text-align: center;
   background:
@@ -425,106 +663,175 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
     repeating-linear-gradient(0deg, transparent 0 40px, rgba(217,164,65,.14) 40px 42px, transparent 42px 84px),
     var(--sabe);
 }
+/* Lebar isi ajakan akhir */
 .puncak-inner { max-width: 820px; }
+/* Judul ajakan akhir */
 .puncak h2 { font-family: var(--f-serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 16px; }
+/* Paragraf ajakan akhir */
 .puncak p { margin: 0 auto 32px; max-width: 52ch; font-size: 1.1rem; }
+/* Tombol-tombol ajakan akhir disusun ke bawah */
 .puncak-aksi { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+/* Tautan putih di latar merah */
 .tautan-terang { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-underline-offset: 4px; }
 
 /* ---------- Form ---------- */
+/* Satu kolom form: label di atas, isian di bawah */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+/* Label kolom form */
 .field label { font-weight: 600; font-size: .92rem; }
+/* Garis kolom saat sedang diisi */
 .field input:focus, .field textarea:focus, .search-box input:focus, .sort select:focus { outline: 3px solid var(--fokus); outline-offset: 1px; }
+/* Pesan kesalahan merah di bawah kolom */
 .field .err { color: var(--aksen); font-size: .86rem; min-height: 1.3em; }
+/* Kolom yang salah bergaris merah (aria-invalid diatur JavaScript) */
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--aksen); border-width: 2px; }
 
 /* ---------- Kontak ---------- */
+/* Bagian kontak: teks di kiri, form di kanan */
 .kontak-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; }
+/* Form usulan dua kolom (nama dan email berdampingan) */
 .kontak-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+/* Kolom yang memenuhi dua kolom (usulan, tombol) */
 .kontak-form .full { grid-column: 1 / -1; }
+/* Tombol kirim rata kiri */
 .kontak-form .btn { justify-self: start; }
+/* Ucapan terima kasih setelah form terkirim */
 .form-ok { grid-column: 1 / -1; color: var(--navy-2); font-weight: 700; }
 
 /* ---------- Footer navy ---------- */
+/* Footer berlatar navy */
 .footer { background: var(--navy); color: #d6deea; }
+/* Isi footer dalam grid beberapa kolom */
 .footer-inner { max-width: var(--wrap); margin: 0 auto; padding: 56px 28px 36px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+/* Logo di footer */
 .footer-brand .brand-mark { color: #fff; margin-left: 0; }
+/* Nama website di footer */
 .footer-name { font-family: var(--f-serif); font-size: 1.4rem; color: #fff; margin: 14px 0 0; }
+/* Judul kolom footer */
 .footer-col h2 { font-size: .98rem; color: #fff; margin-bottom: 8px; }
+/* Tautan footer, tinggi minimal 44px */
 .footer-col a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .92rem; color: #b9c5d8; }
+/* Hover tautan footer */
 .footer-col a:hover { color: #fff; text-decoration: underline; }
+/* Teks footer */
 .footer-col p { margin: 0 0 8px; font-size: .92rem; color: #b9c5d8; }
+/* Baris paling bawah footer */
 .copyright { text-align: center; font-size: .84rem; color: #9aa8be; margin: 0; padding: 18px 28px; border-top: 1px solid rgba(255,255,255,.1); }
 
 /* ---------- Modal ---------- */
+/* Jendela detail menutupi seluruh layar, berada di lapisan paling depan */
 .modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 20px; }
+/* Latar gelap transparan di belakang jendela */
 .modal-backdrop { position: absolute; inset: 0; background: rgba(2, 11, 34, .75); }
+/* Kotak jendela detail, lebar maksimal 780px, bisa digulir */
 .modal-box { overscroll-behavior: contain; position: relative; width: min(780px, 100%); max-height: 90vh; max-height: 90dvh; overflow-y: auto; background: var(--card); border-radius: var(--r); animation: muncul var(--dur) var(--ease-keluar); }
+/* Animasi jendela muncul dari bawah sambil memudar */
 @keyframes muncul { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+/* Tombol silang di pojok kanan atas jendela */
 .modal-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); color: var(--navy); cursor: pointer; display: grid; place-items: center; }
+/* Ukuran ikon silang */
 .modal-close svg { width: 20px; height: 20px; }
+/* Foto di bagian atas jendela, rasio 16:7 */
 .m-art { aspect-ratio: 16 / 7; position: relative; overflow: hidden; }
+/* Foto dan ilustrasi memenuhi bagian atas jendela */
 .m-art .ilus, .m-art img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Isi teks jendela */
 .m-content { padding: 26px 30px 30px; }
+/* Nama tempat di jendela */
 .m-content h2 { font-family: var(--f-serif); font-weight: 500; font-size: 2.2rem; color: var(--navy-2); }
+/* Lokasi dan jarak */
 .m-meta { color: var(--ink-2); margin: 8px 0 18px; }
+/* Lebar maksimal paragraf agar nyaman dibaca */
 .m-content > p, .tip { max-width: 68ch; }
+/* Jarak baris lokasi dan jarak */
 .m-meta p { margin: 2px 0; }
+/* Subjudul di jendela (Yang bisa dilakukan, Tips, Ulasan) */
 .m-content h3 { margin: 26px 0 10px; font-size: 1.05rem; }
+/* Sumber foto di jendela */
 .kredit { color: var(--ink-2); font-size: .82rem; margin: 6px 0 0; }
+/* Daftar aktivitas berbentuk label */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+/* Satu label aktivitas */
 .pills li { background: var(--soft); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; font-size: .9rem; }
+/* Kotak tips bergaris emas di kiri */
 .tip { background: var(--soft); border-left: 4px solid var(--emas); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 0; }
+/* Tombol 'Buka di Google Maps' */
 .m-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+/* Daftar ulasan */
 .reviews { list-style: none; padding: 0; margin: 0 0 18px; }
+/* Satu ulasan dengan garis pemisah */
 .reviews li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+/* Warna angka bintang di ulasan */
 .reviews .stars small { color: var(--ink-2); }
+/* Nama pengulas tebal */
 .reviews .who { font-weight: 700; }
+/* Tanggal ulasan */
 .reviews .when { color: var(--ink-2); font-size: .86rem; margin-left: 6px; }
+/* Isi ulasan */
 .reviews p { margin: 4px 0 0; }
+/* Baris kolom form ulasan */
 .review-form .row { display: flex; gap: 14px; flex-wrap: wrap; }
+/* Lebar kolom form ulasan */
 .review-form .row .field { flex: 1; min-width: 180px; }
+/* Tulisan '(opsional)' */
 .opsional { font-weight: 400; color: var(--ink-2); }
+/* Pilihan bintang; row-reverse membalik urutan agar bintang 5 di kanan */
 .star-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; border: 0; padding: 0; margin: 0 0 14px; }
+/* Tulisan 'Beri rating' */
 .star-input legend { float: left; width: 100%; font-weight: 600; font-size: .92rem; margin-bottom: 4px; }
+/* Tombol radio asli disembunyikan, yang terlihat hanya bintangnya */
 .star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+/* Bintang abu-abu yang bisa diklik, ukuran sentuh 44px */
 .star-input label { font-size: 1.9rem; color: #c9d1dd; cursor: pointer; line-height: 1; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+/* Bintang yang dipilih dan sebelumnya berwarna emas */
 .star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: var(--emas); }
+/* Garis fokus pada bintang saat dipilih dengan keyboard */
 .star-input input:focus-visible + label { outline: 3px solid var(--fokus); border-radius: 4px; }
 
 /* ---------- Toast & ke atas ---------- */
+/* Notifikasi kecil di bawah tengah layar, awalnya tersembunyi di bawah */
 .toast {
   position: fixed; left: 50%; bottom: 26px; z-index: var(--z-toast); display: flex; align-items: center; gap: 14px;
   transform: translate(-50%, 140%); opacity: 0; background: var(--navy); color: #fff;
   padding: 12px 20px; border-radius: 999px; font-weight: 600; transition: transform var(--dur) var(--ease-keluar), opacity var(--dur);
 }
+/* Notifikasi naik dan terlihat saat kelas show ditambahkan JavaScript */
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
+/* Tombol di dalam notifikasi */
 .toast-btn { border: 0; background: transparent; color: var(--emas); font: 700 .92rem var(--f-sans); cursor: pointer; padding: 0 6px; min-height: 44px; text-decoration: underline; }
+/* Tombol bulat kembali ke atas di pojok kanan bawah, awalnya tersembunyi */
 .to-top {
   position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: var(--z-totop);
   width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: var(--navy); color: #fff;
   display: grid; place-items: center; opacity: 0; pointer-events: none; box-shadow: 0 4px 14px rgba(2,11,34,.3);
   transition: opacity var(--dur), transform var(--dur-cepat);
 }
+/* Tombol kembali ke atas muncul (kelas show diatur JavaScript) */
 .to-top.show { opacity: 1; pointer-events: auto; }
+/* Ukuran ikon panah atas */
 .to-top svg { width: 22px; height: 22px; }
+/* Tombol kembali ke atas putih di mode gelap */
 [data-theme="dark"] .to-top { background: #fff; color: var(--navy); }
 
 /* ---------- Responsif: 1024 (tablet) dan 768 (ponsel) ---------- */
+/* Laptop kecil (lebar layar 1140px ke bawah): menu dirapatkan, teks logo disembunyikan */
 @media (max-width: 1140px) {
   .nav-menu a { padding: 0 10px; font-size: .9rem; }
   .nav-menu a::after { left: 10px; right: 10px; }
   .brand-mark span { display: none; }
 }
+/* Tablet (1023px ke bawah): menu jadi tombol tiga garis, kartu 2 kolom, form dan panduan 1 kolom */
 @media (max-width: 1023px) {
   .nav-toggle { display: block; order: 3; }
   .nav-tools { margin-left: auto; }
+  /* Menu menjadi daftar turun di bawah navbar, disembunyikan sampai tombol diklik */
   .nav-menu {
     position: absolute; top: var(--tinggi-nav); left: 0; right: 0; margin: 0;
     flex-direction: column; align-items: stretch; gap: 0;
     background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); padding: 8px 20px 16px;
     display: none;
   }
+  /* Menu tampil saat kelas open ditambahkan JavaScript */
   .nav-menu.open { display: flex; }
   .nav-menu a { padding: 0 4px; font-size: 1rem; min-height: 48px; }
   .nav-menu a::after { left: 4px; right: auto; width: 32px; bottom: 8px; }
@@ -536,6 +843,7 @@ button, a, input, select, textarea, label { touch-action: manipulation; -webkit-
   .ticker-names { grid-template-columns: repeat(3, 1fr); }
   .ticker-name.jauh { display: none; }
 }
+/* HP (767px ke bawah): semua kartu 1 kolom, kisah foto di atas teks, jarak tepi lebih kecil */
 @media (max-width: 767px) {
   .wrap, .nav-inner, .hero-intro { padding-left: 18px; padding-right: 18px; }
   .section { padding: 64px 0; }

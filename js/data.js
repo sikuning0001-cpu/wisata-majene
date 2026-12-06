@@ -6,30 +6,51 @@
 // kartu memakai ilustrasi bawaan. Field "foto" bisa diisi path lain.
 // ===============================================
 
+// Daftar kategori tempat wisata. Kunci (pantai, sejarah, ...) dipakai di data, label adalah tulisan yang tampil di chip
 const KATEGORI = {
+  // Kategori pantai
   pantai: { label: "Pantai" },
+  // Kategori sejarah
   sejarah: { label: "Sejarah" },
+  // Kategori religi
   religi: { label: "Religi" },
+  // Kategori tempat kuliner
   kuliner: { label: "Kuliner" },
 };
 
+// Daftar tempat wisata (array berisi objek). Setiap objek = satu kartu di Bab 2.
+// Untuk menambah tempat baru, salin satu objek {...} lalu ganti isinya.
 const TEMPAT_WISATA = [
+  // Tempat: Pantai Dato
   {
+    // Kunci unik (huruf kecil, pakai tanda hubung). Dipakai untuk favorit, ulasan, dan tautan dari kisah
     id: "pantai-dato",
+    // Nama tempat yang tampil di kartu dan jendela detail
     nama: "Pantai Dato",
+    // Kategori, harus salah satu kunci di KATEGORI
     kategori: "pantai",
+    // true = tampil lebih besar dan di urutan depan
     unggulan: true,
+    // Alamat atau lokasi singkat
     lokasi: "Lingkungan Pangale, Kel. Baurung, Kec. Banggae Timur",
+    // Jarak dari pusat kota, tampil di jendela detail
     jarak: "± 7 km atau 10 menit dari pusat kota Majene",
+    // Ringkasan pendek untuk kartu biasa
     ringkas:
       "Pantai pasir putih dengan tebing karang yang menjorok ke laut. Tempat wisata paling digemari warga Majene.",
+    // Penjelasan lengkap untuk kartu unggulan dan jendela detail
     deskripsi:
       "Pantai Dato dibuka sebagai objek wisata sejak 1998. Pantainya terbagi dua: bagian berpasir putih dan bagian yang beralaskan terumbu karang. Perairannya relatif tenang dan menjadi rumah bagi kepiting, kerang, dan beragam ikan laut. Pada Agustus hingga September, Pantai Dato kerap menjadi lokasi Sandeq Race, lomba perahu tradisional suku Mandar.",
+    // Daftar kegiatan, tampil sebagai label di jendela detail
     aktivitas: ["Berenang", "Snorkeling", "Memancing", "Berperahu", "Foto di tebing karang"],
+    // Tips berkunjung
     tips: "Datang sore hari untuk melihat matahari terbenam di atas Teluk Mandar, lalu cicipi ikan terbang khas Majene.",
+    // Alamat foto (Wikimedia Commons atau file di folder img)
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dato_Beach%2C_Majene.JPG/1280px-Dato_Beach%2C_Majene.JPG",
+    // Nama pemilik foto dan lisensinya, wajib dicantumkan
     kredit: "Foto: Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
   },
+  // Tempat: Pantai Barane (susunan isinya sama seperti objek pertama)
   {
     id: "pantai-barane",
     nama: "Pantai Barane",
@@ -45,6 +66,7 @@ const TEMPAT_WISATA = [
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pemandangan_Pantai_Barane.jpg/1280px-Pemandangan_Pantai_Barane.jpg",
     kredit: "Foto: Tekkadan, Wikimedia Commons (CC BY-SA 4.0)",
   },
+  // Tempat: Pantai Munu (susunan isinya sama seperti objek pertama)
   {
     id: "pantai-munu",
     nama: "Pantai Munu",
@@ -60,6 +82,7 @@ const TEMPAT_WISATA = [
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/The_Rocky_Coastal_Shores_of_Majene.jpg/1280px-The_Rocky_Coastal_Shores_of_Majene.jpg",
     kredit: "Foto ilustrasi, bukan lokasi ini: pesisir berbatu Majene. Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
   },
+  // Tempat: Kompleks Makam Raja-Raja Hadat Banggae (susunan isinya sama seperti objek pertama)
   {
     id: "makam-hadat-banggae",
     nama: "Kompleks Makam Raja-Raja Hadat Banggae",
@@ -76,6 +99,7 @@ const TEMPAT_WISATA = [
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Royal_Mandar_Graveyard.JPG/1280px-Royal_Mandar_Graveyard.JPG",
     kredit: "Foto: Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
   },
+  // Tempat: Makam Syekh Abdul Mannan Salabose (susunan isinya sama seperti objek pertama)
   {
     id: "makam-syekh-abdul-mannan",
     nama: "Makam Syekh Abdul Mannan Salabose",
@@ -91,6 +115,7 @@ const TEMPAT_WISATA = [
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Mushallah_As-Salam.jpg/1280px-Mushallah_As-Salam.jpg",
     kredit: "Foto ilustrasi, bukan lokasi ini: Mushala As-Salam, Pamboang, Majene. Yansen Ricco, Wikimedia Commons (CC BY-SA 4.0)",
   },
+  // Tempat: Pusat Kuliner Somba (susunan isinya sama seperti objek pertama)
   {
     id: "kuliner-somba",
     nama: "Pusat Kuliner Somba",
@@ -106,6 +131,7 @@ const TEMPAT_WISATA = [
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Fresh_Fish_from_Dato_Beach.JPG/1280px-Fresh_Fish_from_Dato_Beach.JPG",
     kredit: "Foto ilustrasi, bukan lokasi ini: ikan segar dari Pantai Dato. Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
   },
+  // Tempat: Wisata Kuliner Tuing-Tuing Sendana (susunan isinya sama seperti objek pertama)
   {
     id: "kuliner-tuing-tuing",
     nama: "Wisata Kuliner Tuing-Tuing Sendana",
@@ -126,19 +152,29 @@ const TEMPAT_WISATA = [
 // Kuliner khas Mandar. jenis: "hidangan" (lauk & makanan pokok) atau "kue" (kue & jajanan).
 // Penjelasan dirangkum dari Indonesia.travel, GNFI, Metro TV, Wikipedia bahasa Indonesia,
 // dan repositori penelitian Universitas Sulawesi Barat.
+// Daftar kuliner khas untuk Bab 3. Setiap objek = satu kartu kuliner
 const KULINER_KHAS = [
+  // Kuliner: Ikan Terbang
   {
+    // Nama kuliner
     nama: "Ikan Terbang",
+    // Nama lokal dalam bahasa Mandar (boleh tidak diisi)
     lokal: "tuing-tuing",
+    // "hidangan" (lauk dan makanan pokok) atau "kue" (kue dan jajanan); dipakai tab kuliner
     jenis: "hidangan",
+    // Keterangan kuliner
     ket: "Ikan ini melimpah di perairan Majene, terutama pesisir Pamboang dan Sendana. Nelayan Mandar paling sering mengolahnya menjadi ikan asap yang gurih dan tahan lama.",
+    // Pasangan [label, isi] yang tampil sebagai baris info di kartu
     info: [
       ["Diolah", "Diasap, dikeringkan, atau digoreng"],
       ["Disantap", "Sebagai lauk jepa atau nasi"],
     ],
+    // Alamat foto
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Fried_flying_fish.jpg/960px-Fried_flying_fish.jpg",
+    // Sumber foto
     kredit: "Foto ilustrasi: ikan terbang goreng. Josh Berglund, CC BY 2.0",
   },
+  // Kuliner: Jepa (susunan isinya sama)
   {
     nama: "Jepa",
     jenis: "hidangan",
@@ -150,6 +186,7 @@ const KULINER_KHAS = [
     foto: "img/kuliner-jepa.jpg",
     kredit: "Foto: sumber internet",
   },
+  // Kuliner: Bau Peapi (susunan isinya sama)
   {
     nama: "Bau Peapi",
     lokal: "bau piapi",
@@ -162,6 +199,7 @@ const KULINER_KHAS = [
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Ikan_Kuah_Kuning-1.jpg/960px-Ikan_Kuah_Kuning-1.jpg",
     kredit: "Foto ilustrasi: ikan berkuah kuning. Oceanmuse, CC BY 4.0",
   },
+  // Kuliner: Pupu (susunan isinya sama)
   {
     nama: "Pupu",
     jenis: "hidangan",
@@ -173,6 +211,7 @@ const KULINER_KHAS = [
     foto: "img/kuliner-pupu.jpg",
     kredit: "Foto: sumber internet",
   },
+  // Kuliner: Kue Paso (susunan isinya sama)
   {
     nama: "Kue Paso",
     jenis: "kue",
@@ -184,6 +223,7 @@ const KULINER_KHAS = [
     foto: "img/kuliner-kue-paso.jpg",
     kredit: "Foto: sumber internet",
   },
+  // Kuliner: Roti Pawa (susunan isinya sama)
   {
     nama: "Roti Pawa",
     jenis: "kue",
@@ -198,19 +238,30 @@ const KULINER_KHAS = [
 ];
 
 // Tempat yang tampil di slider beranda (harus punya foto asli)
+// Id tempat yang fotonya tampil di slider beranda, sesuai urutan
 const SLIDER_BERANDA = ["pantai-dato", "pantai-barane", "makam-hadat-banggae"];
 
 // Cerita untuk bagian "Kenali Majene"
+// Kisah budaya untuk Bab 1. Setiap objek = satu kisah
 const CERITA = [
+  // Kisah: Sandeq Race di Teluk Mandar
   {
+    // Judul kisah
     judul: "Sandeq Race di Teluk Mandar",
+    // Label kecil di atas judul
     label: "Tradisi bahari",
+    // Isi kisah
     isi: "Sandeq adalah perahu layar tradisional nelayan Mandar yang ramping dan cepat. Setiap Agustus hingga September, Pantai Dato kerap menjadi lokasi Sandeq Race, lomba perahu tradisional suku Mandar.",
+    // Teks alternatif foto untuk pembaca layar
     alt: "Perahu sandeq di perairan Majene",
+    // Alamat foto
     foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sandeq_boats_in_Majene%2C_West_Sulawesi%2C_Indonesia.jpg/1280px-Sandeq_boats_in_Majene%2C_West_Sulawesi%2C_Indonesia.jpg",
+    // Sumber foto
     kredit: "Foto: Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
+    // Id tempat terkait; tombol 'Lihat ...' membuka detail tempat ini
     tempat: "pantai-dato",
   },
+  // Kisah: Jejak Kerajaan Banggae (susunan isinya sama)
   {
     judul: "Jejak Kerajaan Banggae",
     label: "Sejarah",
@@ -220,6 +271,7 @@ const CERITA = [
     kredit: "Foto: Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
     tempat: "makam-hadat-banggae",
   },
+  // Kisah: Tradisi Mammunuq di Salabose (susunan isinya sama)
   {
     judul: "Tradisi Mammunuq di Salabose",
     label: "Religi dan budaya",
@@ -229,6 +281,7 @@ const CERITA = [
     kredit: "Foto ilustrasi: arak-arakan aqiqah di Majene. Lfvalle1, Wikimedia Commons (CC BY-SA 3.0)",
     tempat: "makam-syekh-abdul-mannan",
   },
+  // Kisah: Nelayan dan ikan terbang (susunan isinya sama)
   {
     judul: "Nelayan dan ikan terbang",
     label: "Kehidupan pesisir",
