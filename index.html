@@ -175,28 +175,74 @@
         </div>
 
         <h3 class="sub-judul">Cara menuju Majene</h3>
-        <div class="rute-tabs" role="tablist" aria-label="Pilih rute perjalanan">
-          <button class="rute-tab" role="tab" id="tabDarat" aria-controls="ruteDarat" aria-selected="true">Jalur darat dari Makassar</button>
-          <button class="rute-tab" role="tab" id="tabUdara" aria-controls="ruteUdara" aria-selected="false" tabindex="-1">Lewat udara via Mamuju</button>
-        </div>
+        <div class="rute-wrap">
+          <figure class="peta-rute">
+            <svg id="petaRute" data-rute="darat" viewBox="0 0 340 640" role="img" aria-labelledby="petaJudul petaDesk">
+              <title id="petaJudul">Peta rute menuju Majene</title>
+              <desc id="petaDesk">Peta skematis pesisir barat Sulawesi. Jalur darat menyusuri pantai dari Makassar ke utara melewati Parepare dan Polewali Mandar sampai Majene. Jalur udara terbang dari Makassar ke Bandara Tampa Padang di Mamuju, lalu lanjut jalan darat ke selatan sampai Majene.</desc>
+              <rect class="laut" width="340" height="640"/>
+              <path class="darat" d="M126 0 L122 54 L96 74 L84 90 L70 120 L70 160 L78 200 L90 240 L100 262 L120 256 L146 246 L176 238 L200 254 L220 282 L222 320 L230 346 L234 380 L230 430 L220 470 L210 510 L204 550 L190 574 L186 610 L194 640 L340 640 L340 0 Z"/>
+              <text class="label-laut" transform="translate(60 560) rotate(-90)">SELAT MAKASSAR</text>
+              <text class="label-laut" x="146" y="300">Teluk Mandar</text>
+              <text class="label-prov" x="196" y="128">SULAWESI</text>
+              <text class="label-prov" x="196" y="142">BARAT</text>
+              <text class="label-prov" x="262" y="470">SULAWESI</text>
+              <text class="label-prov" x="262" y="484">SELATAN</text>
 
-        <div class="rute-panel" id="ruteDarat" role="tabpanel" aria-labelledby="tabDarat">
-          <ol class="rute">
-            <li><strong>Makassar</strong><span>Berangkat dengan bus antarkota, misalnya dari Terminal Daya</span></li>
-            <li><strong>Parepare</strong><span>Sekitar 3–4 jam lewat jalan Trans-Sulawesi</span></li>
-            <li><strong>Polewali Mandar</strong><span>Melewati pesisir Teluk Mandar</span></li>
-            <li><strong>Majene</strong><span>Total sekitar 7,5 jam perjalanan dari Makassar</span></li>
-          </ol>
-          <p class="catatan">Beberapa perusahaan bus melayani rute Makassar–Majene dengan jadwal pagi dan malam. Cek jadwal dan tarif terbaru sebelum berangkat.</p>
-        </div>
+              <g class="jalur jalur-darat">
+                <path class="garis" pathLength="1" d="M198 572 L226 548 L226 512 L238 430 L238 352 L238 308 L176 230 L106 250"/>
+                <text class="label-waktu" x="248" y="395">± 7,5 jam</text>
+                <text class="label-waktu kecil" x="248" y="409">bus antarkota</text>
+              </g>
+              <g class="jalur jalur-udara">
+                <path class="garis garis-udara" pathLength="1" d="M222 560 Q -60 330 116 64"/>
+                <path class="garis" pathLength="1" d="M116 64 L94 88 L96 130 L98 175 L102 215 L106 250"/>
+                <text class="label-waktu" x="16" y="330">± 1 jam</text>
+                <text class="label-waktu kecil" x="16" y="344">terbang</text>
+                <text class="label-waktu" x="112" y="172">± 3–3,5 jam</text>
+                <text class="label-waktu kecil" x="112" y="186">jalan darat</text>
+              </g>
 
-        <div class="rute-panel" id="ruteUdara" role="tabpanel" aria-labelledby="tabUdara" hidden>
-          <ol class="rute">
-            <li><strong>Bandara Sultan Hasanuddin, Makassar</strong><span>Penerbangan ke Mamuju umumnya transit di sini</span></li>
-            <li><strong>Bandara Tampa Padang (MJU), Mamuju</strong><span>Sekitar 31 km dari kota Mamuju</span></li>
-            <li><strong>Majene</strong><span>Lanjut jalan darat ke selatan sekitar 3–3,5 jam</span></li>
-          </ol>
-          <p class="catatan">Jadwal penerbangan Makassar–Mamuju bisa berubah. Cek di maskapai atau aplikasi pemesanan tiket.</p>
+              <g class="kota kota-darat"><circle cx="238" cy="352" r="5"/><text x="248" y="356">Parepare</text></g>
+              <g class="kota kota-darat"><circle cx="176" cy="230" r="5"/><text x="168" y="216" text-anchor="middle">Polewali</text></g>
+              <g class="kota kota-udara"><circle cx="94" cy="88" r="5"/><text x="102" y="102">Mamuju</text></g>
+              <g class="kota kota-udara"><path d="M116 56 l3 6 h6 l-5 4 2 6 -6 -4 -6 4 2 -6 -5 -4 h6 z"/><text x="128" y="62">Bandara Tampa Padang</text></g>
+              <g class="kota kota-darat kota-udara"><circle cx="198" cy="572" r="5"/><text x="150" y="590">Makassar</text></g>
+              <g class="kota kota-udara"><circle cx="222" cy="560" r="4"/><text x="232" y="564">Bandara Hasanuddin</text></g>
+              <g class="kota tujuan"><circle cx="106" cy="250" r="9"/><circle class="inti" cx="106" cy="250" r="4"/><text x="112" y="276">Majene</text></g>
+            </svg>
+            <figcaption>
+              <span class="leg"><i class="leg-darat" aria-hidden="true"></i>Jalan darat</span>
+              <span class="leg"><i class="leg-udara" aria-hidden="true"></i>Penerbangan</span>
+              <span class="leg-catatan">Peta skematis, tidak berskala.</span>
+            </figcaption>
+          </figure>
+
+          <div class="rute-isi">
+            <div class="rute-tabs" role="tablist" aria-label="Pilih rute perjalanan">
+              <button class="rute-tab" role="tab" id="tabDarat" aria-controls="ruteDarat" aria-selected="true">Jalur darat dari Makassar</button>
+              <button class="rute-tab" role="tab" id="tabUdara" aria-controls="ruteUdara" aria-selected="false" tabindex="-1">Lewat udara via Mamuju</button>
+            </div>
+
+            <div class="rute-panel" id="ruteDarat" role="tabpanel" aria-labelledby="tabDarat">
+              <ol class="rute">
+                <li><strong>Makassar</strong><span>Berangkat dengan bus antarkota, misalnya dari Terminal Daya</span></li>
+                <li><strong>Parepare</strong><span>Sekitar 3–4 jam lewat jalan Trans-Sulawesi</span></li>
+                <li><strong>Polewali Mandar</strong><span>Melewati pesisir Teluk Mandar</span></li>
+                <li><strong>Majene</strong><span>Total sekitar 7,5 jam perjalanan dari Makassar</span></li>
+              </ol>
+              <p class="catatan">Beberapa perusahaan bus melayani rute Makassar–Majene dengan jadwal pagi dan malam. Cek jadwal dan tarif terbaru sebelum berangkat.</p>
+            </div>
+
+            <div class="rute-panel" id="ruteUdara" role="tabpanel" aria-labelledby="tabUdara" hidden>
+              <ol class="rute">
+                <li><strong>Bandara Sultan Hasanuddin, Makassar</strong><span>Penerbangan ke Mamuju umumnya transit di sini</span></li>
+                <li><strong>Bandara Tampa Padang (MJU), Mamuju</strong><span>Sekitar 31 km dari kota Mamuju</span></li>
+                <li><strong>Majene</strong><span>Lanjut jalan darat ke selatan sekitar 3–3,5 jam</span></li>
+              </ol>
+              <p class="catatan">Jadwal penerbangan Makassar–Mamuju bisa berubah. Cek di maskapai atau aplikasi pemesanan tiket.</p>
+            </div>
+          </div>
         </div>
 
         <div class="panduan-grid">
